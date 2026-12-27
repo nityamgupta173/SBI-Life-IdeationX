@@ -1,236 +1,4333 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SBI Life FIRST: concept prototype</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D064D">
+<title>SBI Life FIRST — Concept Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--b:#280071;--m:#D6196A;--c:#00A9E0;--k:#00708F;--t:#1A1D2B;--s:#5A6075;--l:#F6F5FA;--p:#FDF2F7;--h:#D8D6E4;--ok:#0B7A4B;--no:#B3261E}
-*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--t);background:var(--l)}
-h1,h2,h3,p{margin:0}h2{font-size:1.5rem;line-height:1.25;color:var(--b);text-wrap:balance}h3{font-size:1.02rem;color:var(--b)}
-.note{background:#FFF;color:var(--s);font-size:.8rem;text-align:center;padding:6px 16px}
-header{background:var(--b);color:#fff;position:sticky;top:0;z-index:5}.w{max-width:1120px;margin:auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:10px}
-.top h1{font-size:1.15rem;letter-spacing:.02em}.pills{display:flex;flex-wrap:wrap;gap:4px 22px}.pills div{font-size:.75rem;color:#CFC6EA}.pills b{display:block;color:#fff;font-size:.95rem;font-variant-numeric:tabular-nums}
-nav.w{display:flex;overflow-x:auto;gap:4px}nav button{flex:none;background:none;border:0;color:#CFC6EA;font-family:inherit;font-weight:600;font-size:.9rem;padding:12px 14px;border-radius:10px 10px 0 0;cursor:pointer}nav button[aria-selected=true]{background:var(--l);color:var(--b)}
-main.w{padding-top:28px;padding-bottom:32px}.lead{color:var(--s);margin:6px 0 20px;max-width:65ch}
-.g{display:grid;gap:18px}.g>*{min-width:0}@media(min-width:820px){.g2{grid-template-columns:5fr 7fr}.h2{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 3px #2800711a}.card>h3{margin-bottom:12px}
-label.f{display:block;margin:14px 0 0;font-size:.92rem}label.f span{display:flex;justify-content:space-between;gap:12px}label.f b{font-variant-numeric:tabular-nums;color:var(--b)}
-input[type=range]{width:100%;accent-color:var(--m);height:28px;margin:0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--m);flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--h);background:#fff;border-radius:99px;padding:9px 14px;font:inherit;font-size:.9rem;color:var(--t);cursor:pointer}.chips button[aria-pressed=true]{background:var(--b);color:#fff;border-color:var(--b)}
-.cta{width:100%;margin-top:18px;background:var(--m);color:#fff;border:0;border-radius:12px;padding:14px;font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer}.cta:hover{background:#B81259}.cta:disabled{opacity:.6}
-:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.big{font-size:2.3rem;font-weight:750;line-height:1.1;color:var(--b);font-variant-numeric:tabular-nums}.sm{font-size:.86rem;color:var(--s)}
-.st{display:inline-block;border-radius:99px;padding:3px 12px;font-size:.84rem;font-weight:700}.ok{background:#E3F5EC;color:var(--ok)}.no{background:#FCE9E7;color:var(--no)}.mid{background:#FFF3DC;color:#7A4B00}
-.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.k div{background:var(--l);border-radius:12px;padding:12px 14px;font-size:.84rem;color:var(--s)}.k b{display:block;font-size:1.35rem;color:var(--b);font-variant-numeric:tabular-nums}
-.mo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 16px}.mo div{border-radius:8px;padding:9px 2px;text-align:center;font-size:.78rem;font-weight:600;background:var(--l);color:var(--s)}.mo .pd{background:#D9F2FB;color:#00506A}.mo .gr{background:#FFF3DC;color:#7A4B00}.mo .lp{background:#FCE9E7;color:var(--no)}
-.bar{display:grid;grid-template-columns:9.5rem 1fr 4rem;gap:10px;align-items:center;font-size:.88rem;margin:9px 0}.bar i{display:block;height:16px;border-radius:5px;background:#BDB6D6;min-width:2px}.bar.me i{background:var(--m)}.bar input{width:4rem;font:inherit;border:1px solid var(--h);border-radius:6px;padding:3px 5px}
-.chk{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.92rem;cursor:pointer}
-svg{width:100%;height:auto;display:block}table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:7px 6px;border-bottom:1px solid var(--h)}th:first-child,td:first-child{text-align:left}.sc{overflow-x:auto}
-ul{margin:8px 0 0;padding-left:18px;font-size:.92rem}li{margin:4px 0}footer.w{font-size:.8rem;color:var(--s);padding-bottom:30px}@media(min-width:820px){#jk{grid-template-columns:repeat(4,1fr)}#wk{grid-template-columns:1fr 1fr}}@media(max-width:600px){header{position:static}}
+/* =====================================================================
+   SBI LIFE FIRST — Design Tokens & Reset
+   Brand DNA: Deep Sovereign Indigo + Radiant Magenta + SBI Cerulean
+   Aesthetic: Editorial Trust × Tactile Mobile Banking
+   ===================================================================== */
+:root {
+  color-scheme: light;
 
-[hidden]{display:none!important}input[type=text]:disabled{background:var(--l)}ol.log{padding:0}
-.steps{counter-reset:s}nav.w button[disabled]{opacity:.45;cursor:not-allowed}nav.w button .d{color:#7DE0B4;margin-left:5px}
-.rail{background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;font-size:.8rem;color:var(--s)}.rail b{display:block;font-size:.98rem;color:var(--b);font-variant-numeric:tabular-nums}.rail .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:10px;padding:9px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}.btn.p{background:var(--m);border-color:var(--m);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
-.two{display:grid;gap:22px}.two>*{min-width:0}@media(min-width:860px){.two{grid-template-columns:380px 1fr;align-items:start}}
-.ph{background:#fff;border:8px solid #17093B;border-radius:34px;padding:20px 18px;min-height:540px}.ph h3{font-size:1.12rem;margin:2px 0 4px}.tag{font-size:.8rem;font-weight:700;color:var(--k);margin:0 0 10px}.ph .cta{margin-top:14px}
-.hist{display:flex;align-items:flex-end;gap:4px;height:96px;margin:10px 0 4px}.hist i{flex:1;border-radius:4px 4px 0 0;background:var(--c)}.hist i.w0{background:#E58AAE}
-.led{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.led div{border-radius:9px;padding:7px 4px;text-align:center;font-size:.74rem;line-height:1.35;background:var(--l);color:var(--s)}.led b{display:block;font-size:.8rem}.led .a{background:#E3F5EC;color:var(--ok)}.led .r{background:#EAE5F8;color:var(--b)}.led .pd{background:#D9F2FB;color:#00506A}.led .gr{background:#FFF3DC;color:#7A4B00}.led .lp{background:#FCE9E7;color:var(--no)}
-.row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--h);font-size:.92rem}.row b{font-variant-numeric:tabular-nums;text-align:right}
-.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.opt button{border:1px solid var(--h);background:#fff;border-radius:12px;padding:10px 4px;font:inherit;cursor:pointer;color:var(--t);font-size:.85rem}.opt button b{display:block;font-size:1.05rem}.opt button[aria-pressed=true]{border:2px solid var(--m);background:var(--p)}.opt button:disabled{opacity:.4;cursor:not-allowed}
-.say{background:var(--p);border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:14px}.stack>*+*{margin-top:18px}.log{list-style:none;padding:0;margin:0}.log li{display:grid;grid-template-columns:5.6rem 1fr;gap:10px;font-size:.88rem;margin:0;padding:6px 0;border-bottom:1px solid var(--h)}.log b{color:var(--b)}
-input[type=text],select{font:inherit;width:100%;border:1px solid #8D8AA3;border-radius:8px;padding:8px 10px;margin-top:4px;background:#fff}
-dialog{border:0;border-radius:20px;padding:24px;max-width:480px;width:calc(100% - 32px);color:var(--t)}dialog::backdrop{background:#17093Bbb}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--t);color:#fff;border-radius:12px;padding:11px 18px;font-size:.9rem;max-width:90vw;z-index:9}#toast:empty{display:none}
-@media(max-width:600px){.rail .r{margin-left:0}.ph{border-width:5px;border-radius:26px}}
-</style></head><body>
-<div class="note">Student concept for SBI Life IdeationX 3.0. Not an SBI Life product: nothing here can be bought and no data leaves this page.</div>
-<header><div class="w top"><h1>SBI LIFE FIRST</h1><span style="display:flex;gap:8px"><button class="btn" id="help">Help and rights</button><button class="btn p" id="auto">Play the whole journey</button></span></div>
-<nav class="w" id="nav" aria-label="Journey steps"></nav></header>
-<main class="w">
-<div class="rail" id="rail" aria-live="polite"></div>
-<section id="s0"><h2>Day 0: a bank record replaces the payslip</h2><p class="lead">Choose the customer. Everything that follows happens to this person.</p>
-<div class="two"><div class="ph"><p class="tag">Customer’s phone</p><h3>Who are you?</h3><div class="chips" id="per" style="margin-top:10px"></div>
-<label class="f"><span>Age <b id="oAge"></b></span><input type="range" id="age" min="21" max="32"></label>
-<label class="f"><span>Average monthly inflow <b id="oInf"></b></span><input type="range" id="inf" min="15000" max="150000" step="1000"></label>
-<label class="f"><span>Monthly swing in income <b id="oVol"></b></span><input type="range" id="vol" min="0" max="70" step="5"></label>
-<button class="cta" id="run">Review and give consent</button></div>
-<div class="stack"><div class="card" id="aa" aria-live="polite"></div><div class="card"><h3>The document-led route today</h3><span class="st mid" id="tS"></span><ul id="tL"></ul></div></div></div></section>
-<section id="s1" hidden><h2>Day 0: choose cover and start the Pocket</h2><p class="lead" id="l1"></p>
-<div class="two"><div class="ph"><p class="tag">Customer’s phone</p><h3>Choose your cover</h3><div class="opt" id="tiers"></div>
-<label class="f"><span>Pause Pocket top-up <b id="oTu"></b></span><input type="range" id="tu" min="0" max="400" step="5"></label><p class="sm" id="surv"></p>
-<label class="f">Nominee’s full name<input type="text" id="nn" autocomplete="off"></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="f">Relationship<select id="nom"><option>Mother</option><option>Father</option><option>Spouse</option><option>Sibling</option><option>Child</option></select></label><label class="f">Nominee’s age<input type="text" inputmode="numeric" id="na" maxlength="3"></label></div><label class="f" id="apw">Adult who receives it until the nominee is 18<input type="text" id="ap" autocomplete="off"></label>
-<div id="qs"></div><label class="chk"><input type="checkbox" id="conf">These answers are true. Send me a copy.</label>
-<button class="cta" id="buy"></button></div><div class="stack"><div class="card" id="sum"></div><div class="card" id="pol" aria-live="polite"></div></div></div></section>
-<section id="s2" hidden><h2>Year 1: twelve debits, one habit at a time</h2><p class="lead" id="l2"></p>
-<div class="two"><div class="ph"><p class="tag">Customer’s phone</p><h3 id="y1h"></h3>
-<label class="f"><span>Average daily steps <b id="oSt"></b></span><input type="range" id="steps" min="2000" max="12000" step="500"></label>
-<label class="chk"><input type="checkbox" id="abha">Yearly preventive check-up done</label><div id="y1"></div></div>
-<div class="stack"><div class="card"><h3>Premium record</h3><div class="led" id="led1"></div><p class="sm" id="ledn" style="margin-top:12px"></p></div><div class="card" id="ren" aria-live="polite"></div></div></div></section>
-<section id="s3" hidden><h2>Year 2 onwards: income stops, then life moves up</h2><p class="lead" id="l3"></p>
-<div class="two"><div class="ph"><p class="tag">Customer’s phone</p><h3 id="fh"></h3><label class="f" id="gapw"><span>Months without income <b id="oGap"></b></span><input type="range" id="gap" min="1" max="6"></label><div id="fx"></div></div>
-<div class="stack"><div class="card"><h3>What happens to each premium</h3><p class="sm">This customer, with the Pocket</p><div class="led" id="led2" style="margin:8px 0 14px"></div><p class="sm">Same person, no Pocket and nobody paying by hand</p><div class="led" id="led3" style="margin-top:8px"></div></div><div class="card"><h3>Cover through life</h3><div id="cv"></div><p class="sm" id="cvn"></p></div></div></div></section>
-<section id="s4" hidden><h2>Jury view: from this one customer to ten lakh</h2><p class="lead">This is SBI Life’s side of the story, not a customer step. It starts with the policy you just ran.</p>
-<div class="card"><h3 id="ch1"></h3><div class="k" id="cpl"></div><label class="chk"><input type="checkbox" id="use">Treat this customer as the average for the programme below (off: the deck’s ₹249 base case)</label></div>
-<div class="g g2" style="margin-top:18px"><div class="card"><h3>Programme levers</h3><div class="chips" id="scn"></div>
-<label class="f"><span>Year 3 conversion of 80 lakh eligible YONO users <b id="oCo"></b></span><input type="range" id="co" min="0.5" max="6" step="0.1"></label>
-<label class="f"><span>13th-month persistency <b id="oPe"></b></span><input type="range" id="pe" min="60" max="92"></label>
-<label class="f"><span>Yearly upgrade rate from year 3 <b id="oUp"></b></span><input type="range" id="up" min="0" max="12"></label><label class="f"><span>Average wellness discount <b id="oDi"></b></span><input type="range" id="di" min="0" max="15" step="0.5"></label>
-<label class="f"><span>Deaths per 1,000 lives a year <b id="oCl"></b></span><input type="range" id="cl" min="0.5" max="1.5" step="0.05"></label><div id="gate" style="margin-top:16px;display:grid;gap:8px;justify-items:start"></div></div>
-<div class="card"><h3>Active policies (lakh)</h3><div id="ch"></div></div></div>
-<div class="card" style="margin-top:18px"><h3>Does the Pocket really hold on to customers?</h3><p style="max-width:70ch">We ran 2,000 simulated customers with uneven incomes for a year, with and without the Pocket. This shows how the mechanism works; only the pilot can prove it.</p><div class="g h2" style="margin-top:14px"><div><label class="f" style="margin-top:0"><span>Planned top-ups actually made <b id="oAd"></b></span><input type="range" id="ad" min="0" max="100" step="5"></label><label class="f"><span>People who pay by hand when a debit fails <b id="oHa"></b></span><input type="range" id="ha" min="0" max="100" step="5"></label></div><div><div class="k" id="mc"></div><button class="btn" id="umc" style="margin-top:12px">Use the simulated figure in the programme</button></div></div></div>
-<div class="card" style="margin-top:18px"><div class="k" id="jk"></div></div><div class="card sc" style="margin-top:18px"><table id="jt"></table></div>
-<p class="sm" style="margin-top:12px" id="asm"></p></section>
-<div class="card" style="margin-top:22px"><h3>The story so far</h3><ul class="log" id="log"></ul></div>
-<div style="display:flex;justify-content:space-between;gap:12px;margin-top:18px"><button class="btn" id="back">Back</button><button class="btn p" id="next">Next step</button></div>
-</main><footer class="w">Concept prototype for SBI Life IdeationX 3.0 by Team State Bank of FMS, FMS Delhi. Prices, eligibility and discounts are illustrative and unfiled. All figures are simulated in your browser.</footer>
-<dialog id="dlg" aria-labelledby="dh"></dialog><div id="toast" role="status"></div>
+  /* Brand Palette */
+  --indigo-950: #150438;
+  --indigo-900: #1D064D;
+  --indigo-800: #280071;
+  --indigo-700: #3D1A8D;
+  --indigo-600: #5B3FA0;
+  --indigo-100: #EEEAF9;
+  --indigo-50: #F6F4FC;
+
+  --magenta-700: #A31050;
+  --magenta-600: #C2145F;
+  --magenta-500: #D6196A;
+  --magenta-100: #FBE4EE;
+  --magenta-50: #FDF3F7;
+
+  --cerulean-800: #005875;
+  --cerulean-700: #006B8F;
+  --cerulean-500: #00A0DC;
+  --cerulean-100: #DCF2FB;
+  --cerulean-50: #F0FAFE;
+
+  /* Neutrals */
+  --canvas: #F5F4FA;
+  --surface: #FFFFFF;
+  --surface-muted: #F9F8FD;
+  --ink: #141226;
+  --ink-2: #3A3852;
+  --muted: #52546C;
+  --line: #E0DEEC;
+  --line-strong: #C5C1D8;
+
+  /* Semantic States (all AA 4.5:1+ verified) */
+  --ok-text: #08633E;
+  --ok-bg: #E2F5EC;
+  --ok-line: #8ED4B5;
+
+  --warn-text: #7A4700;
+  --warn-bg: #FFF3D8;
+  --warn-line: #E8C16E;
+
+  --err-text: #9E1F18;
+  --err-bg: #FCE9E7;
+  --err-line: #E7A19C;
+
+  --retry-text: #3B1882;
+  --retry-bg: #EDE7FB;
+  --retry-line: #BFB0E8;
+
+  --pocket-text: #005470;
+  --pocket-bg: #DCF2FB;
+  --pocket-line: #84CBE6;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Elevation & Radii */
+  --shadow-xs: 0 1px 2px rgb(21 4 56 / 0.05);
+  --shadow-sm: 0 2px 8px -2px rgb(21 4 56 / 0.07), 0 1px 2px rgb(21 4 56 / 0.04);
+  --shadow-md: 0 12px 32px -10px rgb(21 4 56 / 0.12), 0 2px 6px rgb(21 4 56 / 0.04);
+  --shadow-phone: 0 28px 60px -18px rgb(21 4 56 / 0.28), 0 6px 18px -6px rgb(21 4 56 / 0.12), inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  --shadow-dlg: 0 32px 80px -16px rgb(21 4 56 / 0.42);
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 280ms;
+
+  accent-color: var(--magenta-600);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 100% 440px at 50% 0%, rgb(220 242 251 / 0.55), transparent 72%),
+    radial-gradient(circle 680px at 95% 18%, rgb(253 243 247 / 0.85), transparent 70%),
+    linear-gradient(180deg, #F8F7FC 0%, var(--canvas) 100%);
+  background-attachment: fixed;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle architectural grid overlay for editorial depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgb(40 0 113 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(40 0 113 / 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), rgba(0,0,0,0.15) 60%, transparent 100%);
+}
+
+::selection {
+  background: var(--magenta-100);
+  color: var(--indigo-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cerulean-700);
+  outline-offset: 2px;
+}
+
+/* Typography primitives */
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.024em;
+  color: var(--indigo-900);
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--indigo-900);
+}
+
+p { text-wrap: pretty; }
+
+.mono, .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+/* =====================================================================
+   Top Disclaimer Strip
+   ===================================================================== */
+.note-bar {
+  background: var(--indigo-950);
+  color: #D7D1EE;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-align: center;
+  padding: 7px 16px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.note-bar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.note-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--cerulean-500);
+  flex: none;
+}
+
+/* =====================================================================
+   Sticky Header & Brand Lockup
+   ===================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(125deg, #1A0445 0%, var(--indigo-800) 62%, #31086E 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 28px -12px rgb(21 4 56 / 0.45);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  inline-size: 38px;
+  block-size: 38px;
+  flex: none;
+  border-radius: 11px;
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brand-text h1 {
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--r-pill);
+  background: rgb(0 160 220 / 0.22);
+  color: #B4EAFF;
+  border: 1px solid rgb(0 160 220 / 0.42);
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: #CEC6E8;
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hdr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast), opacity var(--dur-fast);
+}
+
+.hdr-btn:active:not(:disabled) { transform: translateY(1px); }
+
+.hdr-btn svg { inline-size: 15px; block-size: 15px; flex: none; }
+
+.hdr-btn.ghost {
+  background: rgb(255 255 255 / 0.1);
+  color: #FFFFFF;
+  border-color: rgb(255 255 255 / 0.24);
+}
+
+.hdr-btn.ghost:hover {
+  background: rgb(255 255 255 / 0.18);
+  border-color: rgb(255 255 255 / 0.42);
+}
+
+.hdr-btn.play {
+  background: var(--magenta-500);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px -4px rgb(214 25 106 / 0.65);
+}
+
+.hdr-btn.play:hover {
+  background: #BD125B;
+}
+
+.hdr-btn.play.is-playing {
+  background: #FFFFFF;
+  color: var(--magenta-700);
+  border-color: var(--magenta-100);
+}
+
+.hdr-btn.play.is-playing .play-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--magenta-600);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hdr-btn.play.is-playing .play-dot {
+    animation: pulse-dot 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.72); }
+}
+
+.site-header :focus-visible {
+  outline-color: #6CE0FF;
+}
+
+/* =====================================================================
+   Step Navigation Strip (with progressive scroll fade + anchor underline)
+   ===================================================================== */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.step-nav-wrap {
+  position: relative;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.step-nav-wrap::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 44px;
+  pointer-events: none;
+  background: linear-gradient(to left, #2A0864 12%, rgb(42 8 100 / 0));
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.step-nav-wrap.more-end::after { opacity: 1; }
+
+.step-nav-wrap::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 36px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(to right, #1A0445 12%, rgb(26 4 69 / 0));
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.step-nav-wrap.more-start::before { opacity: 1; }
+
+nav.step-nav {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  gap: 2px;
+  padding-top: 2px;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.75rem;
+}
+
+nav.step-nav::-webkit-scrollbar { display: none; }
+
+@keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
+@keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
+
+nav.step-nav::before {
+  content: '';
+  position: absolute;
+  position-anchor: --active-step;
+  inset-block-end: 0;
+  inset-inline-start: anchor(self-start);
+  inset-inline-end: anchor(self-end);
+  block-size: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--cerulean-500);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav.step-nav::before {
+    transition: inset 240ms var(--ease-out);
+  }
+}
+
+@media (forced-colors: active) {
+  nav.step-nav::before { background: CanvasText; }
+}
+
+@supports not (position-anchor: --active-step) {
+  nav.step-nav::before { content: none; }
+  nav.step-nav button[aria-selected="true"] {
+    border-block-end: 3px solid var(--cerulean-500);
+  }
+}
+
+nav.step-nav button {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  color: #CEC6E8;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 11px 16px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+
+nav.step-nav button:hover:not(:disabled) {
+  color: #FFFFFF;
+  background: rgb(255 255 255 / 0.06);
+}
+
+nav.step-nav button[aria-selected="true"] {
+  anchor-name: --active-step;
+  color: #FFFFFF;
+  background: rgb(255 255 255 / 0.09);
+}
+
+nav.step-nav button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.step-badge {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgb(255 255 255 / 0.35);
+  color: #EDE9FA;
+  flex: none;
+}
+
+nav.step-nav button[aria-selected="true"] .step-badge {
+  background: #FFFFFF;
+  color: var(--indigo-800);
+  border-color: #FFFFFF;
+}
+
+nav.step-nav button.is-done .step-badge {
+  background: #149A61;
+  border-color: #149A61;
+  color: #FFFFFF;
+}
+
+nav.step-nav button.is-jury .step-badge {
+  border-style: dashed;
+}
+
+/* =====================================================================
+   Main Workspace & Live Telemetry Rail
+   ===================================================================== */
+main.workspace {
+  padding-block: 22px 48px;
+}
+
+.rail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 12px 16px;
+  margin-bottom: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 0;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.rail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 560px;
+  gap: 10px 0;
+  align-items: stretch;
+}
+
+.rail-cell {
+  padding-inline: 14px;
+  border-inline-end: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 94px;
+}
+
+.rail-cell:first-child { padding-inline-start: 4px; }
+.rail-cell:last-child { border-inline-end: 0; }
+
+.rail-label {
+  font-family: var(--font-ui);
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.rail-value {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.rail-value.is-text {
+  font-family: var(--font-ui);
+  font-weight: 700;
+}
+
+.rail-value.is-pocket {
+  color: var(--cerulean-800);
+}
+
+.rail-value.is-off {
+  color: var(--err-text);
+}
+
+.rail-sub {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.rail-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  width: fit-content;
+}
+
+.rail-status-pill.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-line); }
+.rail-status-pill.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-line); }
+.rail-status-pill.err { background: var(--err-bg); color: var(--err-text); border-color: var(--err-line); }
+.rail-status-pill.idle { background: var(--indigo-50); color: var(--indigo-700); border-color: var(--line-strong); }
+
+.rail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-inline-start: auto;
+  padding-inline-start: 10px;
+}
+
+/* =====================================================================
+   Section Header & Editorial Intro
+   ===================================================================== */
+.step-section {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step-section:not([hidden]) {
+    animation: step-enter 320ms var(--ease-out);
+  }
+}
+
+@keyframes step-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-head {
+  margin-bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.step-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--magenta-600);
+  margin-bottom: 8px;
+}
+
+.step-eyebrow::before {
+  content: '';
+  inline-size: 16px;
+  block-size: 2px;
+  background: var(--magenta-500);
+  border-radius: 2px;
+}
+
+.step-eyebrow.is-jury { color: var(--cerulean-800); }
+.step-eyebrow.is-jury::before { background: var(--cerulean-500); }
+
+.lead {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin-top: 8px;
+  max-width: 66ch;
+}
+
+.phase-indicator {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--indigo-700);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 5px 12px;
+  box-shadow: var(--shadow-xs);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   Primary Stage Layout: Tactile Phone + Intelligence Canvas
+   ===================================================================== */
+.stage-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.stage-grid > * { min-width: 0; }
+
+@media (min-width: 900px) {
+  .stage-grid {
+    grid-template-columns: minmax(348px, 394px) 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+}
+
+.jury-grid {
+  display: grid;
+  gap: 20px;
+}
+.jury-grid > * { min-width: 0; }
+
+@media (min-width: 880px) {
+  .jury-grid.split-levers {
+    grid-template-columns: 5fr 7fr;
+    align-items: stretch;
+  }
+  .jury-grid.split-half {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =====================================================================
+   Tactile Mobile Device Frame ("Customer's Phone")
+   ===================================================================== */
+.phone-wrap {
+  position: relative;
+}
+
+@media (min-width: 900px) {
+  .phone-wrap {
+    position: sticky;
+    top: 132px;
+  }
+}
+
+.phone-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 6px 8px;
+}
+
+.phone-frame {
+  background: linear-gradient(165deg, #271255 0%, #160638 55%, #0F0328 100%);
+  border-radius: 38px;
+  padding: 10px;
+  box-shadow: var(--shadow-phone);
+  position: relative;
+}
+
+.phone-screen {
+  background: var(--surface);
+  border-radius: 29px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 512px;
+}
+
+.phone-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 8px;
+  background: linear-gradient(180deg, #FAF9FE 0%, #FFFFFF 100%);
+  border-bottom: 1px solid #F0EEF7;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.phone-notch {
+  inline-size: 74px;
+  block-size: 20px;
+  background: #140533;
+  border-radius: var(--r-pill);
+  display: grid;
+  place-items: center;
+}
+
+.phone-notch::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: #2C1E4D;
+  box-shadow: inset 0 0 2px #5E7BA6;
+}
+
+.phone-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 8px;
+  background: var(--indigo-50);
+  border-bottom: 1px solid var(--line);
+}
+
+.phone-app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--indigo-800);
+}
+
+.phone-app-chip .yono-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cerulean-500), var(--magenta-500));
+}
+
+.phone-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cerulean-800);
+}
+
+.phone-body {
+  padding: 18px 18px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--indigo-900);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.phone-homebar {
+  block-size: 5px;
+  inline-size: 112px;
+  background: #D6D3E3;
+  border-radius: var(--r-pill);
+  margin: 0 auto 10px;
+}
+
+/* =====================================================================
+   Cards & Editorial Surfaces
+   ===================================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.card-subtle {
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+
+.card-accent {
+  background: linear-gradient(155deg, #FFFFFF 0%, var(--indigo-50) 100%);
+  border-color: var(--line-strong);
+}
+
+.card-pocket {
+  background: linear-gradient(155deg, var(--cerulean-50) 0%, #FFFFFF 70%);
+  border-color: var(--pocket-line);
+}
+
+.card-compare {
+  background: linear-gradient(160deg, #FFFFFF 0%, #FAF8F5 100%);
+  border-style: solid;
+  border-color: #E2DDD6;
+}
+
+.sm {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+.callout {
+  background: var(--magenta-50);
+  border: 1px solid var(--magenta-100);
+  border-inline-start: 3px solid var(--magenta-500);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: var(--ink);
+  margin-top: 14px;
+}
+
+.callout.info {
+  background: var(--cerulean-50);
+  border-color: var(--cerulean-100);
+  border-inline-start-color: var(--cerulean-700);
+}
+
+.callout.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  border-inline-start-color: var(--ok-text);
+}
+
+.callout.warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+  border-inline-start-color: var(--warn-text);
+}
+
+.callout.err {
+  background: var(--err-bg);
+  border-color: var(--err-line);
+  border-inline-start-color: var(--err-text);
+}
+
+/* =====================================================================
+   Buttons & Interactive Controls
+   ===================================================================== */
+.cta {
+  width: 100%;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, var(--magenta-500) 0%, var(--magenta-600) 100%);
+  color: #FFFFFF;
+  border: 0;
+  border-radius: var(--r-md);
+  padding: 13px 16px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -6px rgb(194 20 95 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.22);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast), filter var(--dur-fast), opacity var(--dur-fast);
+}
+
+.cta:hover:not(:disabled) {
+  filter: brightness(1.04);
+  box-shadow: 0 10px 22px -6px rgb(194 20 95 / 0.62);
+  transform: translateY(-1px);
+}
+
+.cta:active:not(:disabled) { transform: translateY(0); }
+
+.cta:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: #8B889E;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--indigo-900);
+  border-radius: var(--r-md);
+  padding: 8px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast), transform var(--dur-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--indigo-50);
+  border-color: var(--indigo-700);
+}
+
+.btn:active:not(:disabled) { transform: translateY(1px); }
+
+.btn.primary {
+  background: var(--indigo-800);
+  border-color: var(--indigo-800);
+  color: #FFFFFF;
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--indigo-700);
+  border-color: var(--indigo-700);
+}
+
+.btn.magenta {
+  background: var(--magenta-600);
+  border-color: var(--magenta-600);
+  color: #FFFFFF;
+}
+
+.btn.magenta:hover:not(:disabled) {
+  background: var(--magenta-700);
+  border-color: var(--magenta-700);
+}
+
+.btn.danger-outline {
+  border-color: var(--err-line);
+  color: var(--err-text);
+  background: var(--surface);
+}
+
+.btn.danger-outline:hover:not(:disabled) {
+  background: var(--err-bg);
+  border-color: var(--err-text);
+}
+
+.btn:disabled {
+  opacity: 0.44;
+  cursor: not-allowed;
+}
+
+.btn.full { width: 100%; margin-top: 8px; }
+.btn.sm-btn { padding: 6px 11px; font-size: 0.78rem; border-radius: var(--r-sm); }
+
+/* Persona selector cards inside phone */
+.persona-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.persona-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-ui);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.persona-btn:hover:not(:disabled) {
+  border-color: var(--indigo-600);
+  background: var(--indigo-50);
+}
+
+.persona-btn[aria-pressed="true"] {
+  border-color: var(--indigo-800);
+  background: var(--indigo-50);
+  box-shadow: inset 0 0 0 1px var(--indigo-800);
+}
+
+.persona-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.persona-avatar {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--indigo-100);
+  color: var(--indigo-800);
+  flex: none;
+}
+
+.persona-btn[aria-pressed="true"] .persona-avatar {
+  background: var(--indigo-800);
+  color: #FFFFFF;
+}
+
+.persona-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.persona-title {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.persona-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.persona-check {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: transparent;
+}
+
+.persona-btn[aria-pressed="true"] .persona-check {
+  background: var(--magenta-500);
+  border-color: var(--magenta-500);
+  color: #FFFFFF;
+}
+
+/* Chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chips button {
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.chips button:hover:not(:disabled) {
+  border-color: var(--indigo-700);
+  color: var(--indigo-900);
+  background: var(--indigo-50);
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--indigo-800);
+  border-color: var(--indigo-800);
+  color: #FFFFFF;
+}
+
+.chips button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Tier selector */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.tier-btn {
+  position: relative;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: var(--r-md);
+  padding: 12px 6px 10px;
+  cursor: pointer;
+  text-align: center;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.tier-btn:hover:not(:disabled) {
+  border-color: var(--magenta-500);
+  background: var(--magenta-50);
+}
+
+.tier-btn b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+  margin-bottom: 2px;
+}
+
+.tier-btn span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.tier-btn[aria-pressed="true"] {
+  border-color: var(--magenta-600);
+  background: var(--magenta-50);
+  box-shadow: inset 0 0 0 1px var(--magenta-600), 0 4px 12px -4px rgb(194 20 95 / 0.25);
+}
+
+.tier-btn[aria-pressed="true"] b { color: var(--magenta-700); }
+.tier-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.tier-btn .tier-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--indigo-800);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+
+/* =====================================================================
+   Forms, Inputs & Brand-Consistent Range Sliders
+   ===================================================================== */
+label.field {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+label.field .field-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+label.field .field-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+  background: var(--indigo-50);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 2px 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="text"],
+select {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  width: 100%;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 9px 11px;
+  margin-top: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+input[type="text"]:hover:not(:disabled),
+select:hover:not(:disabled) {
+  border-color: var(--indigo-600);
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--indigo-800);
+  box-shadow: 0 0 0 3px rgb(40 0 113 / 0.12);
+  outline: none;
+}
+
+input[type="text"]:disabled,
+select:disabled {
+  background: var(--indigo-50);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Custom Range Slider (Modern Web Guidance compliant) */
+input[type="range"] {
+  --slider-track-size: 0.42rem;
+  --slider-thumb-size: 1.18rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #DCD9EA;
+  --slider-fill-color: var(--magenta-600);
+  --slider-thumb-color: #FFFFFF;
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 50;
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 2.3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"] {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / max(1, (var(--attr-max) - var(--attr-min))) * 100%);
+  }
+}
+
+input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+  border: 1px solid rgb(21 4 56 / 0.08);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2 - 1px);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  border: 3px solid var(--slider-fill-color);
+  box-shadow: 0 2px 6px rgb(21 4 56 / 0.22);
+  transition: transform var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+input[type="range"]:hover:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px rgb(214 25 106 / 0.14), 0 2px 6px rgb(21 4 56 / 0.25);
+}
+
+input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+  border: 1px solid rgb(21 4 56 / 0.08);
+}
+
+input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  border: 3px solid var(--slider-fill-color);
+  box-shadow: 0 2px 6px rgb(21 4 56 / 0.22);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--cerulean-700);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="checkbox"] {
+  inline-size: 19px;
+  block-size: 19px;
+  flex: none;
+  accent-color: var(--magenta-600);
+  cursor: pointer;
+}
+
+label.chk {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 14px;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+label.chk input { margin-top: 2px; }
+
+.health-box {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+
+.health-title {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+  margin-bottom: 6px;
+}
+
+.health-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 7px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.health-row:first-of-type { border-top: 0; }
+
+.health-row .chips { flex: none; gap: 4px; }
+.health-row .chips button {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  border-radius: var(--r-sm);
+}
+
+/* =====================================================================
+   Data Display: Status Badges, Key-Value Rows, KPI Grid
+   ===================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.badge.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-line); }
+.badge.mid { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-line); }
+.badge.no { background: var(--err-bg); color: var(--err-text); border-color: var(--err-line); }
+.badge.info { background: var(--pocket-bg); color: var(--pocket-text); border-color: var(--pocket-line); }
+
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.kv-row:last-child { border-bottom: 0; }
+.kv-row span { color: var(--muted); }
+.kv-row b {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 12px;
+}
+
+.nom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 360px) {
+  .nom-grid { grid-template-columns: 1fr; }
+}
+
+.kpi-grid.cols-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 339px) {
+  .kpi-grid.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 960px) {
+  .kpi-grid.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.chart-delta-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.chart-delta-strip div {
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+
+.chart-delta-strip b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+}
+
+.chart-delta-strip b.pos { color: var(--ok-text); }
+.chart-delta-strip b.neg { color: var(--err-text); }
+
+.chart-delta-strip span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+@media (max-width: 520px) {
+  .chart-delta-strip { grid-template-columns: 1fr; }
+}
+
+.kpi {
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.kpi.is-hero {
+  background: linear-gradient(155deg, var(--indigo-900) 0%, var(--indigo-800) 100%);
+  border-color: var(--indigo-800);
+  color: #FFFFFF;
+}
+
+.kpi.is-hero b { color: #FFFFFF; }
+.kpi.is-hero span { color: #CFC7EB; }
+
+.kpi.is-lift {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+}
+
+.kpi.is-lift b { color: var(--ok-text); }
+
+.kpi b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.18rem, 1.02rem + 0.45vw, 1.42rem);
+  font-weight: 700;
+  color: var(--indigo-900);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi span {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* =====================================================================
+   AA Scanner, Score Gauge & Charts
+   ===================================================================== */
+.aa-scan-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aa-scan-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.aa-scan-item.active {
+  background: var(--cerulean-50);
+  border-color: var(--pocket-line);
+  color: var(--indigo-900);
+  font-weight: 600;
+}
+
+.aa-scan-item.done {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  color: var(--ok-text);
+  font-weight: 600;
+}
+
+.scan-icon {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--line);
+  color: var(--muted);
+  flex: none;
+}
+
+.aa-scan-item.active .scan-icon {
+  background: var(--cerulean-700);
+  color: #FFFFFF;
+}
+
+.aa-scan-item.done .scan-icon {
+  background: var(--ok-text);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aa-scan-item.active .scan-icon {
+    animation: pulse-ring 1s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(0 107 143 / 0.35); }
+  50% { box-shadow: 0 0 0 6px rgb(0 107 143 / 0); }
+}
+
+.aa-hero-row {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .aa-hero-row {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.score-gauge {
+  inline-size: 108px;
+  block-size: 108px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.score-gauge svg {
+  inline-size: 108px;
+  block-size: 108px;
+  transform: rotate(-90deg);
+}
+
+.score-gauge-center {
+  position: absolute;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.score-gauge-center b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--indigo-900);
+}
+
+.score-gauge-center span {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chart-box {
+  position: relative;
+  margin-top: 8px;
+}
+
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 10px;
+  align-items: center;
+}
+
+.chart-legend i {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 10px;
+  border-radius: 3px;
+  margin-inline-end: 6px;
+  vertical-align: middle;
+}
+
+.chart-legend i.dash {
+  block-size: 0;
+  border-top: 2px dashed #7D7896;
+  border-radius: 0;
+}
+
+/* Interactive chart hover tooltip */
+.chart-tip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 40;
+  background: var(--indigo-950);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  padding: 8px 11px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 12px 28px -8px rgb(21 4 56 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  max-width: 240px;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity 120ms ease;
+}
+
+.chart-tip.show { opacity: 1; }
+.chart-tip strong { display: block; color: #A6E5FF; font-weight: 700; margin-bottom: 2px; }
+
+/* Traditional comparison bullet list */
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.compare-list li {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+
+.compare-list li::before {
+  content: '—';
+  color: var(--muted);
+  font-weight: 700;
+  flex: none;
+}
+
+/* =====================================================================
+   Month Ledger Grid (accessible icons + shape + color)
+   ===================================================================== */
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 8px;
+}
+
+.led-cell {
+  border-radius: var(--r-md);
+  padding: 9px 6px;
+  text-align: center;
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.led-cell b {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.led-glyph {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--line);
+  color: var(--muted);
+}
+
+.led-cell.a { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+.led-cell.a .led-glyph { background: var(--ok-text); color: #FFFFFF; }
+
+.led-cell.r { background: var(--retry-bg); border-color: var(--retry-line); color: var(--retry-text); }
+.led-cell.r .led-glyph { background: var(--retry-text); color: #FFFFFF; }
+
+.led-cell.pd { background: var(--pocket-bg); border-color: var(--pocket-line); color: var(--pocket-text); }
+.led-cell.pd .led-glyph { background: var(--pocket-text); color: #FFFFFF; }
+
+.led-cell.gr { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+.led-cell.gr .led-glyph { background: var(--warn-text); color: #FFFFFF; }
+
+.led-cell.lp { background: var(--err-bg); border-color: var(--err-line); color: var(--err-text); }
+.led-cell.lp .led-glyph { background: var(--err-text); color: #FFFFFF; }
+
+.ledger-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.ledger-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ledger-key i {
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* Progress Meters (Wellness, Pocket Buffer, Monte Carlo) */
+.meter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.meter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meter-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.meter-top span { color: var(--ink-2); }
+.meter-top b { font-family: var(--font-mono); color: var(--indigo-900); font-weight: 700; }
+
+.meter-track {
+  inline-size: 100%;
+  block-size: 8px;
+  border-radius: var(--r-pill);
+  background: var(--indigo-100);
+  overflow: hidden;
+}
+
+.meter-fill {
+  block-size: 100%;
+  border-radius: var(--r-pill);
+  background: var(--cerulean-500);
+  transition: width 260ms var(--ease-out);
+}
+
+.meter-fill.magenta { background: var(--magenta-500); }
+.meter-fill.indigo { background: var(--indigo-800); }
+.meter-fill.ok { background: #149A61; }
+.meter-fill.muted { background: #9E9BB2; }
+
+/* Policy Pass Certificate Card */
+.policy-pass {
+  background: linear-gradient(145deg, #1E0752 0%, #2C0B73 60%, #1B1554 100%);
+  color: #FFFFFF;
+  border-radius: var(--r-xl);
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: var(--shadow-md);
+}
+
+.policy-pass-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.policy-pass-top h3 { color: #FFFFFF; }
+
+.policy-pass .kv-row { border-color: rgb(255 255 255 / 0.12); }
+.policy-pass .kv-row span { color: #CFC7EB; }
+.policy-pass .kv-row b { color: #FFFFFF; }
+
+.policy-pass-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #149A61;
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+}
+
+/* =====================================================================
+   Jury View: Tables, Gate Badges, Monte Carlo Bars
+   ===================================================================== */
+.table-scroll {
+  overflow-x: auto;
+  border-radius: var(--r-md);
+}
+
+table.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+table.fin-table th,
+table.fin-table td {
+  text-align: end;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+table.fin-table th {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface-muted);
+  text-wrap: balance;
+}
+
+table.fin-table th:first-child,
+table.fin-table td:first-child {
+  text-align: start;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: normal;
+  min-width: 185px;
+}
+
+table.fin-table td {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--indigo-900);
+  font-variant-numeric: tabular-nums;
+}
+
+table.fin-table tbody tr:last-child td { border-bottom: 0; }
+table.fin-table tbody tr:hover td { background: var(--indigo-50); }
+table.fin-table td.neg { color: var(--err-text); }
+table.fin-table td.pos { color: var(--ok-text); }
+
+.gate-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.kill-alert {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  background: var(--err-bg);
+  border: 1.5px solid var(--err-line);
+  color: var(--err-text);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.mc-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mc-bar-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+
+.mc-bar-label { font-size: 0.84rem; font-weight: 600; color: var(--ink-2); }
+.mc-bar-val { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 700; color: var(--indigo-900); }
+.mc-bar-row .meter-track { grid-column: 1 / -1; block-size: 12px; }
+
+/* =====================================================================
+   Story Timeline Log & Step Pager
+   ===================================================================== */
+.log-card {
+  margin-top: 26px;
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+.log-list li {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.87rem;
+  line-height: 1.45;
+  align-items: start;
+}
+
+.log-list li:last-child { border-bottom: 0; }
+
+.log-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--indigo-800);
+}
+
+.log-when::before {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--cerulean-500);
+  flex: none;
+}
+
+.log-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--indigo-800);
+  background: var(--indigo-100);
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.pager-mid {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+footer.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 20px 36px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+/* =====================================================================
+   Native Modal Dialog (Top-Layer Animation + Scroll Containment)
+   ===================================================================== */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 26px;
+  max-width: 500px;
+  width: calc(100% - 32px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow-dlg);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog { transform: translateY(10px) scale(0.97); }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(21 4 56 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style {
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+  &::backdrop {
+    background-color: rgb(21 4 56 / 0.62);
+    backdrop-filter: blur(4px);
+    @starting-style {
+      background-color: rgb(21 4 56 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop { transition-duration: 0.1s; }
+}
+
+dialog h1.dlg-title {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--indigo-900);
+  margin-bottom: 10px;
+}
+
+.dlg-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cerulean-800);
+  margin-bottom: 6px;
+}
+
+.claim-steps {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.claim-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface-muted);
+  font-size: 0.87rem;
+  align-items: start;
+}
+
+.claim-step.done {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+}
+
+.claim-num {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.claim-step.done .claim-num {
+  background: var(--ok-text);
+  color: #FFFFFF;
+}
+
+.rights-list {
+  padding-left: 0;
+  list-style: none;
+  margin: 12px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.rights-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 0.89rem;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+}
+
+.rights-list b.rnum {
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: var(--indigo-100);
+  color: var(--indigo-800);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Toast Notification */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--indigo-950);
+  color: #FFFFFF;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: var(--r-pill);
+  padding: 11px 20px;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  max-width: 92vw;
+  box-shadow: 0 14px 36px -10px rgb(21 4 56 / 0.5);
+  z-index: 50;
+}
+
+#toast:empty { display: none; }
+
+/* Responsive tuning & Mobile App Experience */
+@media (max-width: 720px) {
+  .note-bar {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+    line-height: 1.35;
+  }
+  .site-header { position: static; }
+  .header-top { padding-block: 10px 8px; gap: 8px 10px; }
+  .brand-mark { inline-size: 32px; block-size: 32px; border-radius: 9px; }
+  .brand-text h1 { font-size: 0.96rem; gap: 6px; }
+  .brand-sub { display: none; }
+  .header-actions { width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 8px; }
+  .hdr-btn { justify-content: center; min-block-size: 38px; padding: 7px 12px; font-size: 0.8rem; }
+  nav.step-nav button { padding: 10px 13px 11px; font-size: 0.8rem; }
+
+  main.workspace { padding-block: 16px 28px; }
+  .container { padding-inline: 14px; }
+
+  .step-head { margin-bottom: 16px; gap: 8px; }
+  .phase-indicator { font-size: 0.68rem; padding: 4px 10px; }
+  .lead { font-size: 0.93rem; margin-top: 6px; }
+
+  /* Crisp 2-col telemetry bento on mobile */
+  .rail { padding: 12px; border-radius: var(--r-lg); margin-bottom: 18px; gap: 10px; }
+  .rail-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 1 100%;
+  }
+  .rail-cell {
+    border-inline-end: 0;
+    padding: 8px 10px;
+    min-width: 0;
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+  }
+  .rail-cell:first-child { padding-inline-start: 10px; }
+  .rail-cell:nth-child(2) { align-items: flex-start; }
+  .rail-cell:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .rail-cell:last-child .rail-label { margin-bottom: 0; }
+  .rail-actions {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .rail-actions .btn { min-block-size: 40px; font-size: 0.78rem; padding: 7px 10px; }
+
+  /* Remove phone-in-phone bezel on real mobile screens */
+  .phone-wrap { position: static; }
+  .phone-caption { margin: 0 2px 6px; }
+  .phone-frame {
+    background: transparent;
+    border-radius: var(--r-lg);
+    padding: 0;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line-strong);
+    overflow: hidden;
+  }
+  .phone-screen {
+    border-radius: var(--r-lg);
+    min-block-size: 0;
+  }
+  .phone-statusbar,
+  .phone-homebar { display: none; }
+  .phone-appbar {
+    padding: 10px 16px;
+    background: linear-gradient(90deg, var(--indigo-50), #FFFFFF);
+    border-top: 3px solid var(--indigo-800);
+  }
+  .phone-body { padding: 16px; }
+
+  /* Comfortable touch targets + prevent iOS zoom on focus */
+  input[type="text"], select {
+    font-size: 1rem;
+    padding: 11px 12px;
+    min-block-size: 44px;
+  }
+  input[type="range"] {
+    --slider-track-size: 0.5rem;
+    --slider-thumb-size: 1.38rem;
+    block-size: 2.75rem;
+  }
+  input[type="checkbox"] {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  .cta { min-block-size: 48px; font-size: 0.96rem; padding: 13px 16px; }
+  .btn { min-block-size: 42px; }
+  .chips button { min-block-size: 40px; padding: 8px 14px; }
+  .tier-btn { min-block-size: 66px; padding: 12px 4px 10px; }
+  .persona-btn { min-block-size: 54px; padding: 11px 12px; }
+
+  .health-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 10px;
+  }
+  .health-row .chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .health-row .chips button {
+    min-block-size: 40px;
+    font-size: 0.84rem;
+    padding: 8px 12px;
+  }
+
+  .card { padding: 16px; border-radius: var(--r-lg); }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .kpi { padding: 12px; border-radius: var(--r-md); }
+  .kpi b { font-size: 1.08rem; }
+  .kpi span { font-size: 0.72rem; }
+  .aa-hero-row { grid-template-columns: auto 1fr; gap: 12px; }
+  .score-gauge, .score-gauge svg { inline-size: 88px; block-size: 88px; }
+  .score-gauge-center b { font-size: 1.38rem; }
+
+  /* Even 4×3 ledger grid (no awkward orphan slots for 12 months) */
+  .ledger-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .led-cell { padding: 8px 3px; font-size: 0.66rem; }
+
+  /* Sticky first column for mobile P&L horizontal scroll */
+  table.fin-table th:first-child,
+  table.fin-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 148px;
+    background: var(--surface);
+    box-shadow: 4px 0 10px -6px rgb(21 4 56 / 0.14);
+  }
+  table.fin-table th:first-child {
+    background: var(--surface-muted);
+  }
+  table.fin-table tbody tr:hover td:first-child {
+    background: var(--indigo-50);
+  }
+  table.fin-table th,
+  table.fin-table td { padding: 10px; font-size: 0.82rem; }
+
+  .log-list li { grid-template-columns: 1fr; gap: 3px; padding: 9px 0; }
+  .log-card { margin-top: 20px; }
+
+  /* Thumb-zone fixed bottom pager on mobile */
+  .pager {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 25;
+    margin: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line-strong);
+    box-shadow: 0 -8px 24px -10px rgb(21 4 56 / 0.16);
+  }
+  .pager .btn { min-block-size: 42px; padding: 8px 13px; white-space: nowrap; flex: none; font-size: 0.84rem; }
+  .pager-mid { font-size: 0.72rem; white-space: nowrap; text-align: center; }
+
+  footer.site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    font-size: 0.76rem;
+  }
+
+  #toast {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    font-size: 0.82rem;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 419px) {
+  .ledger-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aa-hero-row { grid-template-columns: 1fr; justify-items: center; }
+  .aa-hero-row .kpi-grid { width: 100%; }
+  .rail-actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 360px) {
+  .header-actions { grid-template-columns: 1fr; }
+  .brand-pill { display: none; }
+  .pager-mid { display: none; }
+}
+
+/* Native Bottom Sheet Modal on phones */
+@media (max-width: 640px) {
+  dialog {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+  }
+  dialog::before {
+    content: '';
+    display: block;
+    inline-size: 38px;
+    block-size: 4px;
+    border-radius: var(--r-pill);
+    background: var(--line-strong);
+    margin: -4px auto 14px;
+  }
+  dialog .kv-row span { flex: none; white-space: nowrap; }
+  dialog .kv-row b { min-width: 0; font-size: 0.82rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog { transform: translateY(28px); }
+    dialog[open]:where(:not([data-closing])) {
+      transform: translateY(0);
+      @starting-style { transform: translateY(36px); }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .card, .rail, .kpi, .badge, .led-cell, .btn, .cta, .tier-btn, .persona-btn, dialog {
+    border: 1px solid CanvasText;
+  }
+  .meter-fill { background: Highlight; }
+}
+</style>
+</head>
+<body>
+
+<div class="note-bar">
+  <span><i class="note-dot" aria-hidden="true"></i>Student concept for <strong>SBI Life IdeationX 3.0</strong> — not an SBI Life product. Nothing here can be bought and no data leaves this page.</span>
+</div>
+
+<header class="site-header">
+  <div class="container header-top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+          <path d="M7 6h6v14h12v6H7V6z" fill="#00A9E0"/>
+          <circle cx="22" cy="11" r="4.5" fill="#D6196A"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>SBI LIFE FIRST <span class="brand-pill">Concept</span></h1>
+        <span class="brand-sub">Bank-record underwriting &amp; Pocket-buffered term cover</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="hdr-btn ghost" id="help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+        Help and rights
+      </button>
+      <button type="button" class="hdr-btn play" id="auto">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg>
+        <span>Play the whole journey</span>
+      </button>
+    </div>
+  </div>
+  <div class="step-nav-wrap">
+    <nav class="container step-nav" id="nav" aria-label="Journey steps"></nav>
+  </div>
+</header>
+
+<main class="container workspace">
+  <div class="rail" id="rail" aria-live="polite" aria-label="Live policy status"></div>
+
+  <!-- STEP 1: VERIFY -->
+  <section class="step-section" id="s0">
+    <div class="step-head">
+      <div>
+        <div class="step-eyebrow">Day 0 · Account Aggregator Underwriting</div>
+        <h2>A bank record replaces the payslip</h2>
+        <p class="lead">Choose the customer. Everything that follows—eligibility, pricing, the Pocket buffer, wellness rewards, and unit economics—happens to this person.</p>
+      </div>
+      <div class="phase-indicator">Stage 1 of 4 · Customer</div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="phone-wrap">
+        <div class="phone-caption"><span>Customer’s phone</span><span>YONO Mini-App</span></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span>9:41</span>
+              <span class="phone-notch"></span>
+              <span>5G · 92%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-app-chip"><i class="yono-dot" aria-hidden="true"></i>SBI Life FIRST</span>
+              <span class="phone-tag">Verify</span>
+            </div>
+            <div class="phone-body">
+              <h3>Who are you?</h3>
+              <p class="sm">Pick a preset profile or tune the sliders below.</p>
+              <div class="persona-grid" id="per"></div>
+
+              <label class="field" for="age">
+                <span class="field-top"><span>Age</span><b class="field-val" id="oAge"></b></span>
+                <input type="range" id="age" min="21" max="32">
+              </label>
+              <label class="field" for="inf">
+                <span class="field-top"><span>Average monthly inflow</span><b class="field-val" id="oInf"></b></span>
+                <input type="range" id="inf" min="15000" max="150000" step="1000">
+              </label>
+              <label class="field" for="vol">
+                <span class="field-top"><span>Monthly swing in income</span><b class="field-val" id="oVol"></b></span>
+                <input type="range" id="vol" min="0" max="70" step="5">
+              </label>
+
+              <button type="button" class="cta" id="run">Review and give consent</button>
+            </div>
+            <div class="phone-homebar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card card-accent" id="aa" aria-live="polite"></div>
+
+        <div class="card card-compare">
+          <div class="card-head">
+            <div>
+              <div class="card-eyebrow">Status quo benchmark</div>
+              <h3>The document-led route today</h3>
+            </div>
+            <span class="badge mid" id="tS"></span>
+          </div>
+          <ul class="compare-list" id="tL"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: SUBSCRIBE -->
+  <section class="step-section" id="s1" hidden>
+    <div class="step-head">
+      <div>
+        <div class="step-eyebrow">Day 0 · Cover, Pocket &amp; Declaration</div>
+        <h2>Choose cover and start the Pocket</h2>
+        <p class="lead" id="l1"></p>
+      </div>
+      <div class="phase-indicator">Stage 2 of 4 · Customer</div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="phone-wrap">
+        <div class="phone-caption"><span>Customer’s phone</span><span>YONO Mini-App</span></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span>9:42</span>
+              <span class="phone-notch"></span>
+              <span>5G · 92%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-app-chip"><i class="yono-dot" aria-hidden="true"></i>SBI Life FIRST</span>
+              <span class="phone-tag">Subscribe</span>
+            </div>
+            <div class="phone-body">
+              <h3>Choose your cover</h3>
+              <p class="sm">10-year pure term cover, 0% GST illustrated.</p>
+              <div class="tier-grid" id="tiers"></div>
+
+              <label class="field" for="tu">
+                <span class="field-top"><span>Pocket top-up (good months)</span><b class="field-val" id="oTu"></b></span>
+                <input type="range" id="tu" min="0" max="400" step="5">
+              </label>
+              <p class="sm" id="surv" style="margin-top:2px"></p>
+
+              <label class="field" for="nn">
+                <span>Nominee’s full name</span>
+                <input type="text" id="nn" autocomplete="off">
+              </label>
+
+              <div class="nom-grid">
+                <label class="field" for="nom">
+                  <span>Relationship</span>
+                  <select id="nom">
+                    <option>Mother</option>
+                    <option>Father</option>
+                    <option>Spouse</option>
+                    <option>Sibling</option>
+                    <option>Child</option>
+                  </select>
+                </label>
+                <label class="field" for="na">
+                  <span>Nominee’s age</span>
+                  <input type="text" inputmode="numeric" id="na" maxlength="3">
+                </label>
+              </div>
+
+              <label class="field" id="apw" for="ap">
+                <span>Adult who receives it until the nominee is 18</span>
+                <input type="text" id="ap" autocomplete="off">
+              </label>
+
+              <div id="qs"></div>
+
+              <label class="chk" for="conf">
+                <input type="checkbox" id="conf">
+                <span>These answers are true. Send me a copy.</span>
+              </label>
+
+              <button type="button" class="cta" id="buy"></button>
+            </div>
+            <div class="phone-homebar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card card-pocket" id="sum"></div>
+        <div id="pol" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: LIVE AND EARN -->
+  <section class="step-section" id="s2" hidden>
+    <div class="step-head">
+      <div>
+        <div class="step-eyebrow">Year 1 · Debits, Pocket &amp; Wellness</div>
+        <h2>Twelve debits, one habit at a time</h2>
+        <p class="lead" id="l2"></p>
+      </div>
+      <div class="phase-indicator">Stage 3 of 4 · Customer</div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="phone-wrap">
+        <div class="phone-caption"><span>Customer’s phone</span><span>YONO Mini-App</span></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span>9:44</span>
+              <span class="phone-notch"></span>
+              <span>5G · 91%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-app-chip"><i class="yono-dot" aria-hidden="true"></i>SBI Life FIRST</span>
+              <span class="phone-tag">Year 1</span>
+            </div>
+            <div class="phone-body">
+              <h3 id="y1h"></h3>
+              <label class="field" for="steps">
+                <span class="field-top"><span>Average daily steps</span><b class="field-val" id="oSt"></b></span>
+                <input type="range" id="steps" min="2000" max="12000" step="500">
+              </label>
+              <label class="chk" for="abha">
+                <input type="checkbox" id="abha">
+                <span>Yearly preventive check-up done</span>
+              </label>
+              <div id="y1" style="margin-top:8px"></div>
+            </div>
+            <div class="phone-homebar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-eyebrow">12-month debit record</div>
+              <h3>Premium ledger</h3>
+            </div>
+          </div>
+          <div class="ledger-grid" id="led1"></div>
+          <div class="ledger-key" id="ledn">
+            <span><i style="background:#08633E"></i>Autopay</span>
+            <span><i style="background:#3B1882"></i>Retried</span>
+            <span><i style="background:#005470"></i>Pocket</span>
+            <span><i style="background:#7A4700"></i>Grace (by hand)</span>
+            <span><i style="background:#9E1F18"></i>Lapsed</span>
+          </div>
+        </div>
+
+        <div class="card card-accent" id="ren" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4: FLEX AND SCALE -->
+  <section class="step-section" id="s3" hidden>
+    <div class="step-head">
+      <div>
+        <div class="step-eyebrow">Year 2+ · Stress Test &amp; Life-Stage Upgrades</div>
+        <h2>Income stops, then life moves up</h2>
+        <p class="lead" id="l3"></p>
+      </div>
+      <div class="phase-indicator">Stage 4 of 4 · Customer</div>
+    </div>
+
+    <div class="stage-grid">
+      <div class="phone-wrap">
+        <div class="phone-caption"><span>Customer’s phone</span><span>YONO Mini-App</span></div>
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-statusbar" aria-hidden="true">
+              <span>9:46</span>
+              <span class="phone-notch"></span>
+              <span>5G · 90%</span>
+            </div>
+            <div class="phone-appbar">
+              <span class="phone-app-chip"><i class="yono-dot" aria-hidden="true"></i>SBI Life FIRST</span>
+              <span class="phone-tag">Flex &amp; Scale</span>
+            </div>
+            <div class="phone-body">
+              <h3 id="fh"></h3>
+              <label class="field" id="gapw" for="gap">
+                <span class="field-top"><span>Months without income</span><b class="field-val" id="oGap"></b></span>
+                <input type="range" id="gap" min="1" max="6">
+              </label>
+              <div id="fx" style="margin-top:6px"></div>
+            </div>
+            <div class="phone-homebar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-eyebrow">Counterfactual stress test</div>
+              <h3>What happens to each premium</h3>
+            </div>
+          </div>
+          <p class="sm" style="margin-bottom:8px"><strong>This customer, with the Pocket</strong></p>
+          <div class="ledger-grid" id="led2"></div>
+          <p class="sm" style="margin:18px 0 8px"><strong>Same person, no Pocket and nobody paying by hand</strong></p>
+          <div class="ledger-grid" id="led3"></div>
+        </div>
+
+        <div class="card card-accent">
+          <div class="card-head">
+            <div>
+              <div class="card-eyebrow">Lifecycle graduation</div>
+              <h3>Cover through life</h3>
+            </div>
+          </div>
+          <div class="chart-box" id="cv"></div>
+          <p class="sm" id="cvn" style="margin-top:10px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 5: JURY VIEW -->
+  <section class="step-section" id="s4" hidden>
+    <div class="step-head">
+      <div>
+        <div class="step-eyebrow is-jury">Insurer Economics · Programme Simulation</div>
+        <h2>Jury view: from this one customer to ten lakh</h2>
+        <p class="lead">This is SBI Life’s side of the story, not a customer step. It starts directly from the policy you just ran.</p>
+      </div>
+      <div class="phase-indicator">Executive View</div>
+    </div>
+
+    <div class="stack">
+      <div class="card card-accent">
+        <div class="card-head">
+          <div>
+            <div class="card-eyebrow">Single-policy unit ledger</div>
+            <h3 id="ch1"></h3>
+          </div>
+        </div>
+        <div class="kpi-grid cols-4" id="cpl"></div>
+        <label class="chk" for="use">
+          <input type="checkbox" id="use">
+          <span>Treat this customer as the average for the programme below (off: the deck’s ₹249 base case)</span>
+        </label>
+      </div>
+
+      <div class="jury-grid split-levers">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-eyebrow">Sensitivity controls</div>
+              <h3>Programme levers</h3>
+            </div>
+          </div>
+          <div class="chips" id="scn"></div>
+
+          <label class="field" for="co">
+            <span class="field-top"><span>Year 3 conversion of 80 lakh eligible YONO users</span><b class="field-val" id="oCo"></b></span>
+            <input type="range" id="co" min="0.5" max="6" step="0.1">
+          </label>
+          <label class="field" for="pe">
+            <span class="field-top"><span>13th-month persistency</span><b class="field-val" id="oPe"></b></span>
+            <input type="range" id="pe" min="60" max="92">
+          </label>
+          <label class="field" for="up">
+            <span class="field-top"><span>Yearly upgrade rate from year 3</span><b class="field-val" id="oUp"></b></span>
+            <input type="range" id="up" min="0" max="12">
+          </label>
+          <label class="field" for="di">
+            <span class="field-top"><span>Average wellness discount</span><b class="field-val" id="oDi"></b></span>
+            <input type="range" id="di" min="0" max="15" step="0.5">
+          </label>
+          <label class="field" for="cl">
+            <span class="field-top"><span>Deaths per 1,000 lives a year</span><b class="field-val" id="oCl"></b></span>
+            <input type="range" id="cl" min="0.5" max="1.5" step="0.05">
+          </label>
+
+          <div class="gate-box" id="gate"></div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="card-head">
+              <div>
+                <div class="card-eyebrow">5-year trajectory</div>
+                <h3>Active policies (lakh)</h3>
+              </div>
+            </div>
+            <div class="chart-box" id="ch"></div>
+          </div>
+          <div class="chart-legend">
+            <span><i style="background:#D6196A"></i>Your settings</span>
+            <span><i class="dash"></i>Base case (3% · 80% · 6%)</span>
+            <span class="sm" style="margin-inline-start:auto">Hover points for details</span>
+          </div>
+          <div class="chart-delta-strip" id="chDelta"></div>
+        </div>
+      </div>
+
+      <div class="card card-pocket">
+        <div class="card-head">
+          <div>
+            <div class="card-eyebrow">Seeded Monte Carlo check · N = 2,000</div>
+            <h3>Does the Pocket really hold on to customers?</h3>
+          </div>
+        </div>
+        <p class="sm" style="max-width:74ch;margin-bottom:16px">We ran 2,000 simulated customers with uneven incomes for a year, with and without the Pocket. This shows how the mechanism works; only the pilot can prove it.</p>
+        <div class="jury-grid split-half">
+          <div>
+            <label class="field" style="margin-top:0" for="ad">
+              <span class="field-top"><span>Planned top-ups actually made</span><b class="field-val" id="oAd"></b></span>
+              <input type="range" id="ad" min="0" max="100" step="5">
+            </label>
+            <label class="field" for="ha">
+              <span class="field-top"><span>People who pay by hand when a debit fails</span><b class="field-val" id="oHa"></b></span>
+              <input type="range" id="ha" min="0" max="100" step="5">
+            </label>
+            <button type="button" class="btn primary" id="umc" style="margin-top:14px">Use the simulated figure in the programme</button>
+          </div>
+          <div id="mc"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-eyebrow">Key programme metrics</div>
+            <h3>Unit &amp; scale snapshot</h3>
+          </div>
+        </div>
+        <div class="kpi-grid cols-4" id="jk"></div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:18px 22px 12px">
+          <div class="card-eyebrow">5-year financial projection</div>
+          <h3>Programme P&amp;L summary</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="fin-table" id="jt"></table>
+        </div>
+      </div>
+
+      <p class="sm" id="asm" style="max-width:92ch"></p>
+    </div>
+  </section>
+
+  <!-- STORY LOG -->
+  <div class="card log-card">
+    <div class="card-head" style="margin-bottom:8px">
+      <div>
+        <div class="card-eyebrow">Audit trail</div>
+        <h3>The story so far</h3>
+      </div>
+      <span class="log-count" id="logCount">0 events</span>
+    </div>
+    <ul class="log-list" id="log"></ul>
+  </div>
+
+  <!-- BOTTOM STEP PAGER -->
+  <div class="pager">
+    <button type="button" class="btn" id="back">← Back</button>
+    <span class="pager-mid" id="pagerInfo">Step 1 of 5</span>
+    <button type="button" class="btn magenta" id="next">Next step →</button>
+  </div>
+</main>
+
+<footer class="container site-footer">
+  <span>Concept prototype for <strong>SBI Life IdeationX 3.0</strong> by Team State Bank of FMS, FMS Delhi.</span>
+  <span>Prices, eligibility and discounts are illustrative and unfiled. All figures are simulated in your browser.</span>
+</footer>
+
+<dialog id="dlg" closedby="any" aria-labelledby="dh"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="chart-tip" id="chartTip" aria-hidden="true"></div>
 
 <script>
-const $=i=>document.getElementById(i),inr=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN'),cr=n=>(n<0?'−':'')+'₹'+Math.abs(n).toFixed(0)+' Cr',lk=n=>n>=100?'₹'+(n/100).toFixed(2).replace(/\.?0+$/,'')+' Cr':'₹'+n+' lakh';
-const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`,kp=a=>a.map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
-const PER=[{n:'Fresh graduate, ₹4.5 LPA',s:'Fresh graduate',age:23,inf:34000,vol:5,st:'Payslips needed',l:['Salary slips or Form 16 usually requested','A first-month joiner may have neither','Many term plans start at ₹25 lakh or ₹50 lakh']},
-{n:'Freelance designer',s:'Freelancer',age:26,inf:45000,vol:35,st:'2–3 years of ITRs',l:['ITRs with income computation usually requested','Some insurers take bank statements or credit data case by case','Typical income floor is about ₹5 lakh for the self-employed']},
-{n:'Gig delivery partner',s:'Gig partner',age:24,inf:22000,vol:30,st:'Income floor likely missed',l:['₹2.6 lakh a year is below the usual ₹5 lakh self-employed floor','ITRs may not exist','Saral Jeevan Bima (₹5–25 lakh) is the standard fallback']},
-{n:'Creator or solopreneur',s:'Creator',age:27,inf:60000,vol:50,st:'2–3 years of ITRs',l:['ITRs or GST returns usually requested','Uneven income can reduce the cover offered','Approval depends on each insurer’s rules']}];
-const PAT=[.3,-.5,.8,-.2,-1,.6,.1,.9,-.7,.4,-.3,-.4],PRICE={15:199,20:249,25:299};
-const M={addr:80,ticket:2988,claims:1600,disc:.05,perk:100,serv:180,cac:1100,later:.9,upv:12000*.279,dr:.1,ramp:[1/6,.5,1,1.5,2],fixed:[8,10,12,14,16]};
-const con=K=>K.ticket*(1-K.disc)-K.claims-K.perk-K.serv;
-const SC={Bear:[1.5,72,3],Base:[3,80,6],Bull:[4.5,85,9]};
-const EV=[['First promotion',3,25],['Education or home loan',5,30],['Marriage',7,50],['Supporting parents',9,25]];
-const SPEND=.85,QS=[['tob','Do you use tobacco?'],['ill','Are you being treated for a serious illness?'],['dec','Has an insurer ever declined you?']];
-const fresh=()=>({done:false,busy:false,manual:false,tier:0,load:1,issued:false,cancelled:false,ref:'',seen:false,ans:{},conf:false,led:[],pocket:0,sh:[],renewed:false,disc:0,price:0,old:0,grace:false,lapsed:false,revRef:false,flex:[],leanOn:false,flexed:false,held:0,paidLate:0,revived:0,ev:0,ups:[],hist:[],log:[]});
-const INP={tu:85,tuSet:false,nom:'Mother',nn:'Sunita Rao',na:'52',ap:'',steps:6500,abha:false,gap:4,use:false};
-const S=Object.assign({t:0,p:0,age:23,inf:34000,vol:5,sc:'Base',co:3,pe:80,up:6,di:5,cl:.8,ad:80,ha:50,auto:false},INP,fresh());let TOK=0;
-function unit(p,u,K=M){p/=100;u/=100;const c=con(K);let s=1,ltv=0,cum=0,pb=null;for(let y=1;y<=10;y++){const f=y==1?p:K.later,up=y>=3?s*u:0,s0=s-up;ltv+=up*K.upv/Math.pow(1+K.dr,y-1);for(let m=1;m<=12;m++){cum+=s0*(1-(1-f)*(m-.5)/12)*c/12;if(pb===null&&cum>=K.cac)pb=(y-1)*12+m}ltv+=s0*(1+f)/2*c/Math.pow(1+K.dr,y-.5);s=s0*f}return{ltv,ratio:ltv/K.cac,pb}}
-function run(c,p,u,K=M){let co=[],prev=0;return K.ramp.map((r,t)=>{let ups=0;co=co.map(([n,a])=>{n*=a==1?p/100:K.later;a++;if(a>=3){ups+=n*u/100;n*=1-u/100}return[n,a]});const adds=K.addr*c/100*r;co.push([adds,1]);const active=co.reduce((x,y)=>x+y[0],0),arr=active*K.ticket/100,net=(prev+active)/2*con(K)/100-adds*K.cac/100-K.fixed[t]+ups*K.upv/100;prev=active;return{adds,active,arr,net}})}
-window.FIRST={run,unit,SC,S};
-const mult=i=>1+S.vol/100*PAT[(i+4)%12];
-function quote(){const h=PAT.map(x=>S.inf*(1+S.vol/100*x)),av=h.reduce((a,b)=>a+b)/12,cv=Math.sqrt(h.reduce((a,b)=>a+(b-av)**2,0)/12)/av,score=Math.max(0,Math.min(99,Math.round(100-cv*154+Math.min(8,(S.inf-15000)/10000)))),raw=S.inf*72*score/1e7,max=raw>=25?25:raw>=20?20:15;return{h,av,low:Math.min(...h),score,max,why:S.age>28?'age':score<50?'score':''}}
-const log=(w,t)=>S.log.push([w,t]),say=t=>{$('toast').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('toast').textContent='',3200)};
-const reset=()=>{TOK++;Object.assign(S,INP,fresh())};
-const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-function streak(){let b=0,c=0;S.sh.forEach(x=>{c=x>=6000?c+1:0;b=Math.max(b,c)});return b}
-const parts=()=>{const n=S.sh.length;return{st:n?Math.min(6,Math.max(0,(avg(S.sh)-4000)/1000)):0,ck:S.abha?4:0,sk:streak()*5/12}};
-const status=()=>S.cancelled?'Cancelled':!S.issued?(S.ref?'With underwriter':'Not issued'):S.lapsed?'Lapsed':S.grace?'In grace':'Active';
-const month=()=>S.led.length+S.flex.length,cover=()=>S.ups.reduce((a,u)=>a+u.add,S.tier),priceNow=()=>S.ups.length?S.ups[S.ups.length-1].price:S.price,endAge=()=>(S.ups.length?S.ups[S.ups.length-1].age:S.age)+10;
-const base=()=>Math.round((PRICE[S.tier]||0)*S.load);
-function forecast(top,price){let k=0,short=0;for(let i=0;i<12;i++){const m=mult(i+1);if(i&&m<.7-1e-9){if(k>=price)k-=price;else short++}if(m>=SPEND)k+=top}return{bal:k,short}}
-function recTop(price){for(let t=5;t<=400;t+=5){const f=forecast(t,price);if(!f.short&&f.bal>=4*price)return t}return 400}
-const setTop=()=>{if(!S.tuSet&&S.tier)S.tu=recTop(base())};
-function short(m,phase){S.grace=true;S.gm=m;S.gph=phase}
-function step1(){const i=S.led.length,m=mult(i+1);if(i>=12||S.grace||S.lapsed||S.cancelled)return;let k='a',t='Autopay';
- if(i==0)t='First pay';else if(m<SPEND){if(m>=.7-1e-9){k='r';t='Retry'}else if(S.pocket>=S.price){k='pd';t='Pocket';S.pocket-=S.price;log('Month '+(i+1),`Usual spending emptied the main account, so Autopay failed. The Pocket paid ${inr(S.price)}.`)}else return short(m,'y')}
- if(m>=SPEND)S.pocket+=S.tu;S.led.push({k,t});S.sh.push(S.steps*(1+.1*PAT[i]))}
-function graceEnd(pay){const y=S.gph=='y',a=y?S.led:S.flex,mo=y?a.length+1:13+a.length;S.grace=false;if(y)S.sh.push(S.steps*(1+.1*PAT[a.length]));
- if(pay){a.push({k:'gr',t:'By hand'});log('Month '+mo,`Autopay failed and the Pocket was short. ${inr(S.price)} paid by hand within the 15-day grace period.`);if(!y)leanRun()}
- else{a.push({k:'lp',t:'Lapsed'});S.lapsed=true;log('Month '+mo,'The 15-day grace period ended unpaid. The policy lapsed.');if(!y){while(a.length<S.gap)a.push({k:'lp',t:'Lapsed'});S.flexed=true}}}
-function renew(){const p=parts();S.disc=p.st+p.ck+p.sk;S.renewed=true;S.old=S.price;S.price=Math.round(S.price*(1-S.disc/100));log('Month 12',`Renewed at ${inr(S.price)} a month, ${S.disc.toFixed(1)}% less. ${inr(S.pocket)} in the Pocket.`)}
-function lean(){S.leanOn=true;S.pk0=S.pocket;log('Month 13','Income stops.');leanRun()}
-function leanRun(){while(S.flex.length<S.gap){if(S.pocket>=S.price){S.pocket-=S.price;S.flex.push({k:'pd',t:'Pocket'})}else return short(0,'l')}S.flexed=true;log('Month '+(12+S.gap),`Income is back after ${S.gap} month${S.gap>1?'s':''}. The Pocket paid ${S.flex.filter(x=>x.k=='pd').length} of them, and cover never stopped.`)}
-const dueN=()=>S.led.concat(S.flex).filter(x=>x.k=='lp'&&!x.ok).length;
-function revive(ok){if(!ok){S.revRef=true;log('Month '+(month()+1),'Health changed since the policy lapsed. The revival went to an underwriter, and cover stays off meanwhile.');return}const n=dueN(),due=n*S.price;S.led.concat(S.flex).forEach(x=>{if(x.k=='lp')x.ok=1});S.lapsed=false;S.revived+=due;log('Month '+(month()+1),`Health declared again and ${inr(due)} of missed premiums paid. Cover restored after a ${n}-month gap.`)}
-const rate=(c,a)=>(Math.min(c,50)*12+Math.max(0,c-50)*9)*(1+.03*Math.max(0,a-28))*S.load*(1-S.disc/100);
-function offer(){const e=EV[S.ev];if(!e)return null;const inc=S.inf*Math.pow(1.08,e[1]),age=S.age+e[1],cap=Math.min(150,Math.floor(inc*300/1e5/5)*5),add=Math.max(0,Math.min(e[2],cap-cover())),tot=cover()+add;return{e,age,inc,add,tot,pr:Math.round(rate(tot,age)),lim:add<e[2]}}
-function takeUp(w){const o=offer();if(w=='y'&&o.add){const old=priceNow();S.ups.push({age:o.age,add:o.add,price:o.pr,old});log('Age '+o.age,`${o.e[0]}: converts to a new ten-year plan of ${lk(o.tot)} at ${inr(o.pr)} a month, ${o.tot<=50?'on a fresh health declaration':'after full underwriting'}.`)}else log('Age '+o.age,w=='h'?`${o.e[0]}: health has changed, so the increase went to an underwriter. Existing cover of ${lk(cover())} is untouched.`:`${o.e[0]}: cover kept at ${lk(cover())}.`);S.hist.push({at:o.e[1]*12,c:cover(),p:priceNow(),a:o.age});S.ev++}
-function pnl(){const ok=x=>x.k!='lp',y=S.led.filter(ok).length,f=S.flex.filter(ok).length,p0=S.old||S.price;let mo=S.led.length+S.flex.length,prem=y*p0+f*S.price+S.revived,cl=(y+f)*S.tier*80/12,sv=(y+f)*280/12,up=0,c=S.tier,p=S.price,ag=S.age;
- if(!S.lapsed)S.hist.forEach(h=>{const d=Math.max(0,h.at-mo);prem+=d*p;cl+=d*c*80/12*(1+.03*Math.max(0,ag-28));sv+=d*280/12;mo=Math.max(mo,h.at);if(h.c>c)up+=(h.p-p)*12*.25;c=h.c;p=h.p;ag=h.a});return{mo,prem,cost:cl+sv,up,net:prem-cl-sv-up-(S.issued?M.cac:0)}}
-function sim(){let s=7;const R=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};let a=0,b=0;const N=2000,P=249;for(let n=0;n<N;n++){const v=.05+R()*.65,top=85+v*250;let A=1,B=1,k=0;for(let i=1;i<=12;i++){const m=1+v*(R()*2-1),q=R(),h=R()*100<S.ha,d=R()*100<S.ad;if(q<.012)A=B=0;if(i>1&&m<.7){if(!h)A=0;if(k>=P)k-=P;else if(!h)B=0}if(m>=SPEND&&d)k+=top}a+=A;b+=B}return[a/N*100,b/N*100]}
-const NAV=['1. Verify','2. Subscribe','3. Live and earn','4. Flex and scale','Jury view'];
-const doneOf=()=>[S.done&&(!quote().why||S.manual),S.issued,S.renewed,S.flexed&&!S.lapsed,false],can=i=>i==0||doneOf()[i-1]||(i==4&&S.issued&&(S.flexed||S.lapsed||S.cancelled));
-const L=a=>a.map((x,i)=>`<div class="${x.k}"><b>M${i+(a.off||1)}</b>${x.t}</div>`).join('');
-const keyOf=e=>!e||e==document.body?null:e.id?'#'+e.id:Object.keys(e.dataset||{}).length?'[data-'+Object.keys(e.dataset)[0]+'="'+Object.values(e.dataset)[0]+'"]':null;
-function render(){const key=keyOf(document.activeElement),tb=S.t;draw();if(key&&(!document.activeElement||document.activeElement==document.body)){const e=document.querySelector(key);if(e&&!e.disabled&&e.offsetParent)e.focus({preventScroll:true});else{const c=document.querySelector(`#s${S.t} .ph .cta:not(:disabled)`)||$('next');c&&!c.disabled&&c.focus({preventScroll:true})}}if(render.t!=S.t){render.t=S.t;const n=document.querySelector('nav [aria-current]');n&&n.scrollIntoView({block:'nearest',inline:'center'})}}
-function draw(){
- const q=quote(),me=S.p<0?null:PER[S.p],D=doneOf(),nm=me?me.s:'This customer',lock=S.issued||!!S.ref,max=S.manual?15:q.max;
- $('nav').innerHTML=NAV.map((n,i)=>`<button data-t="${i}" ${i==S.t?'aria-current="step"':''} aria-selected="${i==S.t}" ${can(i)?'':'disabled'}>${n}${D[i]?'<span class="d">✓</span>':''}</button>`).join('');
- for(let i=0;i<5;i++)$('s'+i).hidden=i!=S.t;$('auto').textContent=S.auto?'Stop':'Play the whole journey';
- $('back').disabled=S.t==0;$('next').hidden=S.t==4;$('next').disabled=!can(S.t+1);
- const la=S.hist.length?S.hist[S.hist.length-1].a:0;
- $('rail').innerHTML=[[me?me.s:'Custom','customer'],[status(),'policy status'],[S.issued?lk(cover()):'–',S.lapsed||S.cancelled?'cover, switched off':'cover'],[S.issued?inr(priceNow()):'–','a month'],[S.issued?inr(S.pocket):'–','in the Pocket'],[la?'Age '+la:S.issued?'Month '+Math.max(1,month()):'Day 0','time'],[S.issued?'Age '+endAge():'–','plan runs to']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')+(S.issued||S.ref?`<div class="r">${S.issued?'<button class="btn" id="worst">What if the worst happens now?</button>':''}<button class="btn" id="over">Start over</button></div>`:'');
- for(const k of['age','inf','vol','steps','tu','gap','co','pe','up','nom','nn','na','ap','di','cl','ad','ha'])if($(k).value!=S[k])$(k).value=S[k];for(const k of['abha','use','conf'])$(k).checked=S[k];
- const o={oAge:S.age,oInf:inr(S.inf),oVol:'±'+S.vol+'%',oSt:S.steps.toLocaleString('en-IN'),oTu:inr(S.tu)+' a month',oGap:S.gap,oCo:S.co.toFixed(1)+'%',oPe:S.pe+'%',oUp:S.up+'%',oDi:S.di+'%',oCl:S.cl.toFixed(2),oAd:S.ad+'%',oHa:S.ha+'%'};for(const k in o)$(k).textContent=o[k];
- for(const k of['age','inf','vol'])$(k).disabled=S.busy||lock;
- $('per').innerHTML=PER.map((p,i)=>`<button data-p="${i}" aria-pressed="${i==S.p}" ${S.busy?'disabled':''}>${p.n}</button>`).join('');$('run').disabled=S.busy||S.done;$('run').textContent=S.done?'Consent given':'Review and give consent';
- const c=me||PER[1];$('tS').textContent=c.st;$('tL').innerHTML=c.l.map(x=>`<li>${x}</li>`).join('');
- // 1
- const mx=Math.max(...q.h);if(!S.busy)$('aa').innerHTML=!S.done?'<h3>Behind the screen</h3><p>With consent, the Account Aggregator (AA) sends the last 12 months of inflows. SBI Life scores how steady they are.</p>':
- `<h3>Behind the screen: 12 months of inflows</h3><div class="hist" role="img" aria-label="Twelve monthly inflows, weakest ${inr(q.low)}">${q.h.map(v=>`<i class="${v<q.av*SPEND?'w0':''}" style="height:${v/mx*100}%"></i>`).join('')}</div><p class="sm">Pink: months that would not cover usual spending, assumed at 85% of average inflow.</p>${row('Average month',inr(q.av))}${row('Weakest month',inr(q.low))}${row('Consistency score',q.score+' of 100')}`+(q.why&&!S.manual?`<p style="margin-top:14px"><span class="st mid">Referred, not instant</span></p>${q.why=='age'?'<p class="say">The starter plan is for ages 21 to 28. From 29, SBI Life’s standard term plans fit better, and this data can move with the application.</p>':'<p class="say">Income swings too much for an instant yes. A person reviews the same data; our service target is three working days.</p><button class="btn p" id="man" style="margin-top:12px">See the underwriter’s decision</button>'}`:`<p style="margin-top:14px"><span class="st ok">Approved for up to ${lk(max)}</span></p><p class="say">${S.manual?'Approved by an underwriter at the ₹15 lakh starting level.':'Everyone who passes can take ₹15 lakh, at most 8.3 times yearly inflow at our ₹15,000 minimum. Yearly inflow × 6 × score unlocks ₹20 and ₹25 lakh. Here it gives '+inr(S.inf*72*q.score/100)+'.'}</p>`);
- // 2
- const pr=base(),rec=S.tier?recTop(pr):0,fc=S.tier?forecast(S.tu,pr):{bal:0,short:0},mo4=pr?Math.floor(fc.bal/pr):0,minor=+S.na<18;
- $('l1').textContent=`${nm}’s ${inr(q.av)} average inflow and score of ${q.score} allow up to ${lk(max)}.`;
- $('tiers').innerHTML=[15,20,25].map(t=>`<button data-c="${t}" aria-pressed="${S.tier==t}" ${t>max||lock?'disabled':''}><b>₹${t}L</b>${inr(PRICE[t]*S.load)}/month</button>`).join('');
- $('surv').textContent=`On last year’s income pattern, this pays ${mo4} month${mo4==1?'':'s'} without income after a year${fc.short?`, but runs short ${fc.short} time${fc.short>1?'s':''} before that`:''}. Suggested: ${inr(rec)}.`;
- for(const k of['tu','conf'])$(k).disabled=lock;$('apw').hidden=!minor;
- $('qs').innerHTML=`<p style="margin-top:16px;font-size:.92rem;font-weight:600">Health declaration</p>`+QS.map(([k,t])=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;font-size:.9rem"><span>${t}</span><span class="chips" style="flex:none;gap:5px">${['Yes','No'].map(v=>`<button data-q="${k}${v}" aria-label="${t} ${v}" aria-pressed="${S.ans[k]==v}" ${lock?'disabled':''} style="padding:6px 11px">${v}</button>`).join('')}</span></div>`).join('');
- const ready=QS.every(x=>S.ans[x[0]])&&S.conf&&S.nn.trim()&&+S.na>0&&(!minor||S.ap.trim());
- $('buy').textContent=S.issued?'Policy issued':S.ref?'With an underwriter':ready?`Pay ${inr(pr)} and set up UPI Autopay`:'Answer everything to continue';$('buy').disabled=lock||!ready;
- $('sum').innerHTML=`<h3>Behind the screen</h3>${row('Share of average income',(pr/S.inf*100).toFixed(1)+'%')}${row('Top-up sized for this income pattern',inr(rec)+' a month')}${row('GST saved a year, against the old 18%',inr(pr*2.16))}<p class="say">The Pocket is a sub-account in the customer’s own SBI savings account, with its own mandate. Everyday payments cannot touch it, and the customer can withdraw it any time. SBI Life draws a premium only on its due date.</p>`;
- $('pol').innerHTML=S.issued?`<h3>Policy issued</h3>${row('Cover',lk(S.tier)+' for ten years, to age '+(S.age+10))}${row('Nominee',`${esc(S.nn)}, ${S.nom.toLowerCase()}, 100%`)}${minor?row('Received on their behalf by',esc(S.ap)):''}${row('First premium',inr(pr)+', paid')}${row('Free-look period','30 days')}<p class="sm" style="margin-top:10px">Nominee details stay editable on the phone. Cancel from Help and rights.</p>`:S.ref?`<h3>With an underwriter: case FIRST-0417</h3>${row('Reason',S.ref)}${row('Decision target','Three working days')}${!S.seen?'<button class="btn p" id="dec" style="margin-top:14px">See the decision</button>':S.ans.ill=='Yes'||S.ans.dec=='Yes'?'<p class="say">Not offered for now. A medical test is needed first. The customer gets the reason in writing, can appeal, and the branch checks eligibility for government cover.</p>':`<p class="say">Approved at a tobacco rate: ${inr(PRICE[S.tier]*1.4)} a month for ${lk(S.tier)} (a 40% loading, assumed).</p><button class="btn p" id="acc" style="margin-top:12px">Accept and pay</button>`}<p class="sm" style="margin-top:12px">The first answers are locked, so they cannot be edited to get an instant yes.</p>`:'<h3>Policy</h3><p>Not issued yet. A “yes” in the health declaration sends the case to a person.</p>';
- // 3
- const n=S.led.length,P=parts(),dead=S.lapsed||S.cancelled,G=`<p class="say">Month ${S.gph=='y'?n+1:13+S.flex.length}: ${S.gm?'usual spending emptied your account':'no income this month'} and the Pocket holds ${inr(S.pocket)}. You are still covered for 15 days.</p><button class="cta" data-g="1">Pay ${inr(S.price)} by hand</button><button class="btn" data-g="0" style="width:100%;margin-top:8px">Let it lapse</button>`,
- RV=S.revRef?'<p class="say">An underwriter is reviewing the revival. Cover is off until they decide; our target is three working days.</p>':`<p class="say">You are not covered. Pay ${inr(dueN()*S.price)} to restart, and tell us if your health has changed.</p><button class="cta" data-r="1">Health unchanged: pay and revive</button><button class="btn" data-r="0" style="width:100%;margin-top:8px">My health has changed</button>`,CX='<p class="say">This policy is cancelled. The Pocket money stays in your account.</p>';
- $('l2').textContent=`${lk(S.tier)} at ${inr(S.old||S.price)} a month, with ${inr(S.tu)} going to the Pocket in good months.`;$('y1h').textContent=S.cancelled?'Policy cancelled':S.renewed?'Your year is complete':S.lapsed?'Your cover has stopped':S.grace?'Your payment did not go through':`Month ${n} of 12`;
- $('steps').disabled=$('abha').disabled=S.renewed||dead;
- $('y1').innerHTML=S.cancelled?CX:S.renewed?`<p class="say">Renewed at ${inr(S.price)} a month. It was ${inr(S.old)}.</p>`:S.lapsed?RV:S.grace?G:n<12?`<button class="cta" id="mo">Live the next month</button><button class="btn" id="yr" style="width:100%;margin-top:8px">Play the rest of the year</button><p class="say">Streak: ${streak()} month${streak()==1?'':'s'} above 6,000 steps. Pocket: ${inr(S.pocket)}.</p>`:`<button class="cta" id="rn">Renew at ${inr(S.price*(1-(P.st+P.ck+P.sk)/100))} a month</button>`;
- $('led1').innerHTML=L(S.led.concat(Array(12-n).fill({k:'',t:'–'})));$('ledn').textContent='Green: Autopay. Violet: retried after the next inflow. Blue: Pocket. Amber: paid by hand in grace. Red: lapsed.';
- $('ren').innerHTML=`<h3>${S.renewed?'Discount earned':'Discount earned so far'}</h3>${row('Steps, average '+Math.round(avg(S.sh)).toLocaleString('en-IN'),P.st.toFixed(1)+'%')}${row('Check-up (we never see the result)',P.ck+'%')}${row('Longest streak, '+streak()+' months',P.sk.toFixed(1)+'%')}${row('Total, capped at 15%',(P.st+P.ck+P.sk).toFixed(1)+'%')}<p class="sm" style="margin-top:10px">The programme budget is a 5% average. The jury view tests higher take-up.</p>`;
- // 4
- $('l3').textContent=S.renewed?`Year 2 opens with ${inr(S.leanOn?S.pk0:S.pocket)} in the Pocket and a premium of ${inr(S.price)}.`:'';$('gapw').hidden=S.leanOn;
- const of=S.flexed&&!dead?offer():null,gp=S.led.concat(S.flex).filter(x=>x.k=='lp').length;$('fh').textContent=S.cancelled?'Policy cancelled':S.lapsed?'Your cover has stopped':S.grace?'Your payment did not go through':!S.leanOn?'Your income stops':of?`Age ${of.age}: ${of.e[0].toLowerCase()}`:gp?`Cover restored after a ${gp}-month gap`:'Covered through it all';
- $('fx').innerHTML=S.cancelled?CX:S.lapsed?RV:S.grace?G:!S.leanOn?`<p class="say">Your Pocket can pay ${Math.floor(S.pocket/(S.price||1))} premiums.</p><button class="cta" id="ln">Stop the income for ${S.gap} month${S.gap>1?'s':''}</button>`:of?`${row('Cover now',lk(cover()))}${row('Suggested cover',lk(of.tot))}${row('New premium',inr(of.pr)+' a month')}${row('Includes your discount',S.disc.toFixed(1)+'%')}${row('Share of income then',(of.pr/of.inc*100).toFixed(1)+'%')}${row('New ten-year plan','to age '+(of.age+10))}${row('Check needed',of.tot<=50?'Declaration, new AA check':'Full underwriting')}${of.lim?'<p class="sm" style="margin-top:8px">Limited to 25 times yearly income, and ₹1.5 Cr.</p>':''}<button class="cta" data-u="y" ${of.add?'':'disabled'}>Health unchanged: raise my cover</button><button class="btn" data-u="h" style="width:100%;margin-top:8px">My health has changed</button><button class="btn" data-u="n" style="width:100%;margin-top:8px">Keep it as it is</button>`:`<p class="say">${lk(cover())} of cover from a ${lk(S.tier)} start, running to age ${endAge()}.${gp?` A death during the ${gp}-month gap would have paid nothing.`:''}</p>`;
- const fl=S.flex.concat(Array(Math.max(0,S.gap-S.flex.length)).fill({k:'',t:'–'}));fl.off=13;$('led2').innerHTML=L(fl);const nf=Array.from({length:S.gap},()=>({k:'lp',t:'Lapsed'}));nf.off=13;$('led3').innerHTML=L(nf);
- const sm=innerWidth<600,cs=[];for(let a=S.age;a<=S.age+12;a++)cs.push([a,a>=endAge()||!S.issued?0:S.tier+S.ups.reduce((s,u)=>s+(a>=u.age?u.add:0),0)]);const fs=sm?27:15;
- $('cv').innerHTML='<svg viewBox="0 0 780 '+(sm?300:230)+'" role="img" aria-label="Cover by age">'+cs.map(([a,v],i)=>{const h=v/160*170,x=10+i*59,s=!i||v!=cs[i-1][1],y0=sm?255:200;return`<rect x="${x}" y="${y0-h}" width="46" height="${h}" rx="5" fill="${v<=25?'#00A9E0':v<=50?'#5B3FA0':'#280071'}"/>${!sm||i%2==0?`<text x="${x+23}" y="${y0+(sm?32:19)}" font-size="${fs}" text-anchor="middle" fill="#5A6075">${a}</text>`:''}${s?`<text x="${x+23}" y="${y0-8-h}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#1A1D2B">${v?v>=100?v/100+'Cr':v+'L':'Ends'}</text>`:''}`}).join('')+'</svg>';
- $('cvn').textContent='Each increase converts the plan into a new ten-year term, priced at the age reached. Without one, the starter ends after ten years. Income is assumed to grow 8% a year.';
- // 5
- const tk=(S.old||S.price||249)*12,lu=S.ups.length?S.ups[0].price*12*.279:S.ev?0:M.upv,B={...M,claims:2000*S.cl,disc:S.di/100},K=S.use&&S.issued?{...B,ticket:tk,claims:S.tier*100*S.cl,disc:S.renewed?S.disc/100:S.di/100,upv:lu}:B,pl=pnl();
- $('ch1').textContent=S.issued?`${nm}, after ${pl.mo<36?pl.mo+' months':Math.round(pl.mo/12)+' years'}`:'No policy yet';$('cpl').innerHTML=kp([[inr(pl.prem),'premiums collected'],[inr(-pl.cost),'expected claims, perks and servicing'],[inr(-(S.issued?M.cac:0)-pl.up),'cost to acquire and upgrade'],[inr(pl.net),'net to SBI Life so far']]);
- const y=run(S.co,S.pe,S.up,K),b=run(...SC.Base),u=unit(S.pe,S.up,K),add=y.reduce((s,x)=>s+x.adds,0);let cu=0,pk=0;y.forEach(x=>{cu+=x.net;pk=Math.min(pk,cu)});
- $('scn').innerHTML=Object.keys(SC).map(k=>`<button data-s="${k}" aria-pressed="${k==S.sc}">${k}</button>`).join('');
- const cr1=K.claims/K.ticket*100;$('gate').innerHTML=`<span class="st ${S.pe<70?'no':'ok'}">Persistency ${S.pe}%: ${S.pe<70?'below':'above'} the 70% floor</span><span class="st ${cr1>70?'no':'ok'}">Claims ratio ${cr1.toFixed(0)}%: ${cr1>70?'above':'within'} the 70% limit</span><span class="sm">Third gate, 25% of consents becoming policies: measured in the pilot, not modelled.</span>${S.pe<70||cr1>70?'<b style="color:var(--no)">Kill-switch: pause new sales</b>':''}`;
- const mc=sim();S.mc=mc;$('mc').innerHTML=kp([[mc[0].toFixed(0)+'%','still active without the Pocket'],[mc[1].toFixed(0)+'%','still active with the Pocket'],['+'+(mc[1]-mc[0]).toFixed(0)+' pts','lift for uneven earners (the deck assumes 10 across all customers)']]);
- const mxa=Math.max(12,y[4].active)*1.12,X=i=>40+i*138,Y=v=>215-v/mxa*190,ln=(z,c,w,d)=>`<polyline points="${z.map((q,i)=>X(i)+','+Y(q.active)).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="6 5"':''}/>`;
- const f2=sm?24:15;$('ch').innerHTML=`<svg viewBox="0 0 640 250" role="img" aria-label="Active policies over five years"><line x1="20" x2="620" y1="215" y2="215" stroke="#D8D6E4"/>${ln(b,'#8D8AA3',2,1)}${ln(y,'#D6196A',4)}${y.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.active)}" r="5" fill="#D6196A"/><text x="${X(i)}" y="${Y(q.active)-13}" text-anchor="middle" font-size="${f2}" font-weight="700" fill="#1A1D2B">${q.active.toFixed(1)}</text><text x="${X(i)}" y="${sm?243:236}" text-anchor="middle" font-size="${f2}" fill="#5A6075">Y${i+1}</text>`).join('')}</svg><p class="sm">Pink: your settings. Dashed: base case.</p>`;
- $('jk').innerHTML=kp([[y[4].active.toFixed(1)+' lakh','active policies, Year 5'],[cr(y[2].arr),'run-rate premium, Year 3'],[cr(y[4].net),'net programme result, Year 5'],[u.ratio.toFixed(1)+'x','10-year LTV : CAC'],[u.pb?'Month '+u.pb:'Over 10 years','CAC payback'],[cr(-pk),'peak funding over 5 years'],[cr(add*u.ltv/100),'10-year LTV pipeline, Years 1–5 sales'],['₹1,100 vs ₹2,400','CAC: digital vs agent-led (assumed)']]);
- $('jt').innerHTML='<tr><th></th>'+y.map((_,i)=>`<th>Y${i+1}</th>`).join('')+'</tr>'+[['New policies (lakh)',x=>x.adds.toFixed(1)],['Active policies (lakh)',x=>x.active.toFixed(1)],['Run-rate premium (₹ Cr)',x=>x.arr.toFixed(0)],['Net result (₹ Cr)',x=>x.net.toFixed(0).replace('-','−')]].map(([n,f])=>`<tr><td>${n}</td>${y.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`).join('');
- $('asm').textContent=`Assumptions: ${inr(K.ticket)} yearly premium, claims ${inr(K.claims)} a policy, ${(K.disc*100).toFixed(1)}% wellness discount, ₹100 perks, ₹180 servicing, 90% yearly retention after year 1, ₹1,100 CAC, 10% discount rate, upgrades worth ${inr(K.upv)} each at SBI Life’s 27.9% H1 FY27 VNB margin. In the customer view, claims cost 0.80 per 1,000 rising 3% a year after age 28, and an upgrade costs 25% of the added yearly premium. The 2,000-customer test assumes 1.2% leave each month for other reasons and income swings of up to 70%.`;
- $('log').innerHTML=S.log.length?S.log.map(x=>`<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join(''):'<li><b>Day 0</b><span>Nothing yet. Start with consent.</span></li>';
-}
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const zz=ms=>new Promise(r=>setTimeout(r,ms));
-function open(h){$('dlg').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
-const X0=t=>`<button class="btn" id="cls" style="width:100%;margin-top:8px">${t}</button>`;
-const consent=()=>open(`<h2 id="dh">Share your bank inflows with SBI Life?</h2>${row('What','Deposits and dates, 12 months')}${row('Why','To size your cover, nothing else')}${row('How often','Once')}${row('Kept for','The application, then summary only')}${row('Not shared','What you spend and where')}<p class="sm" style="margin-top:10px">You can refuse and use payslips or ITRs instead. You can withdraw any time in Help and rights.</p><button class="cta" id="agree">I agree, share once</button>${X0('Not now')}`);
-function confirmDo(t,f){confirmDo.f=f;open(`<h2 id="dh">${t}</h2><p style="margin-top:10px">This customer’s policy and history will be cleared.</p><button class="cta" id="sure">Clear and continue</button>${X0('Keep this journey')}`)}
-const help=()=>open(`<h2 id="dh">Help and rights</h2><ol style="padding-left:20px;font-size:.92rem"><li>Chat in YONO, call, or visit any SBI branch.</li><li>Not solved? SBI Life’s grievance officer.</li><li>Still unhappy? IRDAI’s Bima Bharosa portal.</li><li>Last step: the Insurance Ombudsman, free of charge.</li></ol>${S.done?'<button class="btn" id="wd" style="width:100%;margin-top:14px">Withdraw bank-data consent</button>':''}${S.issued&&!S.cancelled?`<button class="btn" id="cxl" style="width:100%;margin-top:8px">Cancel the policy${S.led.length<2?' and get the premium back':''}</button>`:''}${X0('Close')}`);
-const CL=[['Tell us once','In YONO, at a branch, or through an agent. One case number, one named person.'],['Share documents','Death certificate, nominee’s ID and bank details. SBI Life already has the policy and the bank link.'],['We assess','Claims in the first three years get a closer check. The family sees each status change.'],['Money is paid','Straight to the nominee’s bank account.']];
-function worst(i=-1){const ok=!S.lapsed&&!S.cancelled,who=esc(+S.na<18?S.ap+' (for '+S.nn+')':S.nn);if(!ok)return open(`<h2 id="dh">Nothing is payable</h2><p style="margin-top:12px">The policy ${S.cancelled?'was cancelled':'has lapsed'}, so there is no claim. ${S.cancelled?'':'This is the outcome the Pocket is built to prevent.'} ${inr(S.pocket)} in the Pocket still belongs to the family.</p>${X0('Back to the journey')}`);
- open(`<h2 id="dh">${i<3?who+' receives '+lk(cover()):lk(cover())+' paid to '+who}</h2><p style="margin-top:10px">${S.grace?'The policy is inside its 15-day grace period, so cover still holds.':'The policy is active.'} The ${inr(S.pocket)} in the Pocket passes on with the savings account.</p><ol class="log" style="margin-top:12px">${CL.map((c,k)=>`<li style="grid-template-columns:1.6rem 1fr;${k>i?'opacity:.6':''}"><b>${k<=i?'✓':k+1}</b><span><b>${c[0]}.</b> ${c[1]}</span></li>`).join('')}</ol><p class="sm" style="margin-top:10px">Standard term-plan exclusions apply. The signed health declaration is on file, so both sides work from the same answers.</p>${i<3?`<button class="cta" data-k="${i+1}">${i<0?'Walk through the claim':'Next stage'}</button>`:''}${X0('Back to the journey')}`)}
-async function verify(tk=TOK){S.busy=true;render();const A=['Consent recorded, one-time','12 months of inflows fetched','Fraud and consistency checks run'];for(let i=1;i<=3;i++){$('aa').innerHTML='<h3>Behind the screen</h3><ul>'+A.slice(0,i).map(x=>`<li>${x}</li>`).join('')+'</ul>';await zz(500);if(tk!=TOK)return}const q=quote();S.busy=false;S.done=true;log('Day 0',q.why?`Bank data shared. Score ${q.score}. Referred to ${q.why=='age'?'a standard term plan':'an underwriter'}.`:`Bank data shared. Score ${q.score}. Approved for up to ${lk(q.max)}, no payslip.`);if(!q.why){S.tier=q.max;setTop()}render()}
-function issue(){S.issued=true;S.ref='';S.price=base();step1();log('Day 0',`${lk(S.tier)} policy issued for ${inr(S.price)} a month. Nominee: ${S.nn}. Pocket top-up: ${inr(S.tu)}. Copy of the declaration sent.`)}
-function buy(){const y=QS.filter(x=>S.ans[x[0]]=='Yes');if(y.length){S.ref={tob:'Tobacco use',ill:'Current treatment',dec:'Earlier decline'}[y.find(x=>x[0]!='tob')?.[0]||'tob'];log('Day 0',`Health declaration sent to an underwriter: ${S.ref.toLowerCase()}. Answers locked.`)}else issue()}
-async function auto(){reset();const tk=TOK;S.auto=true;S.t=0;const go=async(f,ms)=>{if(tk!=TOK||!S.auto)throw 0;f&&await f();if(tk!=TOK)throw 0;render();await zz(ms);if(tk!=TOK||!S.auto)throw 0};
- try{await go(()=>verify(tk),2200);if(quote().why=='age'){say('This customer is outside the starter ages, so the journey stops here.');throw 1}if(quote().why)await go(()=>{S.manual=true;S.tier=15;setTop();log('Day 0','Underwriter approved ₹15 lakh.')},1500);
- await go(()=>{S.t=1;QS.forEach(x=>S.ans[x[0]]='No');S.conf=true},1700);await go(buy,2000);await go(()=>{S.t=2},900);while(S.led.length<12)await go(()=>{step1();if(S.grace)graceEnd(true)},380);await go(renew,2200);await go(()=>{S.t=3},1300);await go(()=>{lean();while(S.grace)graceEnd(true)},2600);while(S.ev<4)await go(()=>takeUp('y'),1300);await go(()=>{S.t=4},100)}catch(e){if(e!==0&&e!==1)throw e}if(tk==TOK){S.auto=false;render()}}
-const live=()=>S.issued||S.ref;
-document.addEventListener('input',e=>{const t=e.target,id=t.id;if(!(id in S))return;if(S.auto){S.auto=false;TOK++;S.busy=false}
- S[id]=t.type=='checkbox'?t.checked:t.type=='range'?+t.value:id=='na'?t.value.replace(/\D/g,''):t.value;
- if(['age','inf','vol'].includes(id)){S.p=-1;reset()}if(id=='tu')S.tuSet=true;if(['co','pe','up'].includes(id))S.sc='';render()});
-document.addEventListener('change',e=>{if(S.issued&&['nn','nom','na','ap'].includes(e.target.id)){log(month()<2?'Month 1':'Month '+month(),`Nominee updated: ${S.nn}, ${S.nom.toLowerCase()}.`);render()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,id=b.id,shut=()=>$('dlg').open&&$('dlg').close();
- if(id=='auto'){if(S.auto){S.auto=false;TOK++;S.busy=false;render()}else if(live())confirmDo('Play a fresh journey?',auto);else auto();return}
- if(S.auto){S.auto=false;TOK++;S.busy=false}
- const pick=()=>{const p=PER[d.p];reset();Object.assign(S,{p:+d.p,age:p.age,inf:p.inf,vol:p.vol})};
- if(d.t){S.t=+d.t;scrollTo(0,0)}else if(d.p){if(live()&&+d.p!=S.p){confirmDo('Switch to another customer?',pick);return}if(!live())pick()}
- else if(d.c){S.tier=+d.c;setTop()}else if(d.q)S.ans[d.q.slice(0,3)]=d.q.slice(3);else if(d.g)graceEnd(d.g=='1');else if(d.r)revive(d.r=='1');else if(d.u)takeUp(d.u);else if(d.k){worst(+d.k);return}
- else if(d.s){[S.co,S.pe,S.up]=SC[d.s];S.sc=d.s;S.di=5;S.cl=.8}else if(id=='run'){consent();return}else if(id=='agree'){shut();verify();return}else if(id=='cls'){shut();return}else if(id=='sure'){shut();const r=confirmDo.f();if(r&&r.then)return}
- else if(id=='help'){help();return}else if(id=='wd'){shut();log('Now','Bank-data consent withdrawn. Raw data deleted; future increases need fresh consent.');say('Consent withdrawn.')}
- else if(id=='cxl'){shut();S.cancelled=true;S.grace=false;log('Month '+Math.max(1,month()),S.led.length<2?`Cancelled in the free-look period. ${inr(S.price)} returned, less stamp duty and cover used.`:`Cancelled. No further debits. ${inr(S.pocket)} stays with the customer.`)}
- else if(id=='man'){S.manual=true;S.tier=15;setTop();log('Day 0','Underwriter approved ₹15 lakh.')}else if(id=='dec'){S.seen=true;log('Day 3','Underwriter’s decision sent, with reasons.')}else if(id=='acc'){S.load=1.4;setTop();issue()}
- else if(id=='buy')buy();else if(id=='mo')step1();else if(id=='yr'){while(S.led.length<12&&!S.grace)step1()}else if(id=='rn')renew();else if(id=='ln')lean();else if(id=='umc'){S.pe=Math.min(92,Math.max(60,Math.round(S.mc[1])));S.sc=''}
- else if(id=='worst'){worst();return}else if(id=='over'){confirmDo('Start over?',()=>{reset();S.t=0;scrollTo(0,0)});return}else if(id=='next'){S.t++;scrollTo(0,0)}else if(id=='back'){S.t--;scrollTo(0,0)}
- render()});
-addEventListener('resize',()=>render());
-render();
+const $ = i => document.getElementById(i);
+const inr = n => (n < 0 ? '−' : '') + '₹' + Math.abs(Math.round(n)).toLocaleString('en-IN');
+const cr = n => (n < 0 ? '−' : '') + '₹' + Math.abs(n).toFixed(0) + ' Cr';
+const lk = n => n >= 100 ? '₹' + (n / 100).toFixed(2).replace(/\.?0+$/, '') + ' Cr' : '₹' + n + ' lakh';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const row = (a, b) => `<div class="kv-row"><span>${a}</span><b>${b}</b></div>`;
+const kp = a => a.map(x => `<div class="kpi ${x[2] || ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
 
-</script></body></html>
+/* =====================================================================
+   Core Prototype Model & Constants (100% preserved)
+   ===================================================================== */
+const PER = [
+  { n: 'Fresh graduate, ₹4.5 LPA', s: 'Fresh graduate', age: 23, inf: 34000, vol: 5, st: 'Payslips needed', l: ['Salary slips or Form 16 usually requested', 'A first-month joiner may have neither', 'Many term plans start at ₹25 lakh or ₹50 lakh'] },
+  { n: 'Freelance designer', s: 'Freelancer', age: 26, inf: 45000, vol: 35, st: '2–3 years of ITRs', l: ['ITRs with income computation usually requested', 'Some insurers take bank statements or credit data case by case', 'Typical income floor is about ₹5 lakh for the self-employed'] },
+  { n: 'Gig delivery partner', s: 'Gig partner', age: 24, inf: 22000, vol: 30, st: 'Income floor likely missed', l: ['₹2.6 lakh a year is below the usual ₹5 lakh self-employed floor', 'ITRs may not exist', 'Saral Jeevan Bima (₹5–25 lakh) is the standard fallback'] },
+  { n: 'Creator or solopreneur', s: 'Creator', age: 27, inf: 60000, vol: 50, st: '2–3 years of ITRs', l: ['ITRs or GST returns usually requested', 'Uneven income can reduce the cover offered', 'Approval depends on each insurer’s rules'] }
+];
+
+const PAT = [.3, -.5, .8, -.2, -1, .6, .1, .9, -.7, .4, -.3, -.4];
+const PRICE = { 15: 199, 20: 249, 25: 299 };
+const M = { addr: 80, ticket: 2988, claims: 1600, disc: .05, perk: 100, serv: 180, cac: 1100, later: .9, upv: 12000 * .279, dr: .1, ramp: [1 / 6, .5, 1, 1.5, 2], fixed: [8, 10, 12, 14, 16] };
+const con = K => K.ticket * (1 - K.disc) - K.claims - K.perk - K.serv;
+const SC = { Bear: [1.5, 72, 3], Base: [3, 80, 6], Bull: [4.5, 85, 9] };
+const EV = [['First promotion', 3, 25], ['Education or home loan', 5, 30], ['Marriage', 7, 50], ['Supporting parents', 9, 25]];
+const SPEND = .85;
+const QS = [['tob', 'Do you use tobacco?'], ['ill', 'Are you being treated for a serious illness?'], ['dec', 'Has an insurer ever declined you?']];
+
+const fresh = () => ({ done: false, busy: false, manual: false, tier: 0, load: 1, issued: false, cancelled: false, ref: '', seen: false, ans: {}, conf: false, led: [], pocket: 0, sh: [], renewed: false, disc: 0, price: 0, old: 0, grace: false, lapsed: false, revRef: false, flex: [], leanOn: false, flexed: false, held: 0, paidLate: 0, revived: 0, ev: 0, ups: [], hist: [], log: [] });
+const INP = { tu: 85, tuSet: false, nom: 'Mother', nn: 'Sunita Rao', na: '52', ap: '', steps: 6500, abha: false, gap: 4, use: false };
+const S = Object.assign({ t: 0, p: 0, age: 23, inf: 34000, vol: 5, sc: 'Base', co: 3, pe: 80, up: 6, di: 5, cl: .8, ad: 80, ha: 50, auto: false }, INP, fresh());
+let TOK = 0;
+
+function unit(p, u, K = M) {
+  p /= 100; u /= 100;
+  const c = con(K);
+  let s = 1, ltv = 0, cum = 0, pb = null;
+  for (let y = 1; y <= 10; y++) {
+    const f = y == 1 ? p : K.later, up = y >= 3 ? s * u : 0, s0 = s - up;
+    ltv += up * K.upv / Math.pow(1 + K.dr, y - 1);
+    for (let m = 1; m <= 12; m++) {
+      cum += s0 * (1 - (1 - f) * (m - .5) / 12) * c / 12;
+      if (pb === null && cum >= K.cac) pb = (y - 1) * 12 + m;
+    }
+    ltv += s0 * (1 + f) / 2 * c / Math.pow(1 + K.dr, y - .5);
+    s = s0 * f;
+  }
+  return { ltv, ratio: ltv / K.cac, pb };
+}
+
+function run(c, p, u, K = M) {
+  let co = [], prev = 0;
+  return K.ramp.map((r, t) => {
+    let ups = 0;
+    co = co.map(([n, a]) => {
+      n *= a == 1 ? p / 100 : K.later;
+      a++;
+      if (a >= 3) { ups += n * u / 100; n *= 1 - u / 100; }
+      return [n, a];
+    });
+    const adds = K.addr * c / 100 * r;
+    co.push([adds, 1]);
+    const active = co.reduce((x, y) => x + y[0], 0);
+    const arr = active * K.ticket / 100;
+    const net = (prev + active) / 2 * con(K) / 100 - adds * K.cac / 100 - K.fixed[t] + ups * K.upv / 100;
+    prev = active;
+    return { adds, active, arr, net };
+  });
+}
+window.FIRST = { run, unit, SC, S };
+
+const mult = i => 1 + S.vol / 100 * PAT[(i + 4) % 12];
+function quote() {
+  const h = PAT.map(x => S.inf * (1 + S.vol / 100 * x));
+  const av = h.reduce((a, b) => a + b) / 12;
+  const cv = Math.sqrt(h.reduce((a, b) => a + (b - av) ** 2, 0) / 12) / av;
+  const score = Math.max(0, Math.min(99, Math.round(100 - cv * 154 + Math.min(8, (S.inf - 15000) / 10000))));
+  const raw = S.inf * 72 * score / 1e7;
+  const max = raw >= 25 ? 25 : raw >= 20 ? 20 : 15;
+  return { h, av, low: Math.min(...h), score, max, why: S.age > 28 ? 'age' : score < 50 ? 'score' : '' };
+}
+
+const log = (w, t) => S.log.push([w, t]);
+const say = t => {
+  $('toast').textContent = t;
+  clearTimeout(say.t);
+  say.t = setTimeout(() => { $('toast').textContent = ''; }, 3400);
+};
+const reset = () => { TOK++; Object.assign(S, INP, fresh()); };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+function streak() {
+  let b = 0, c = 0;
+  S.sh.forEach(x => { c = x >= 6000 ? c + 1 : 0; b = Math.max(b, c); });
+  return b;
+}
+const parts = () => {
+  const n = S.sh.length;
+  return { st: n ? Math.min(6, Math.max(0, (avg(S.sh) - 4000) / 1000)) : 0, ck: S.abha ? 4 : 0, sk: streak() * 5 / 12 };
+};
+const status = () => S.cancelled ? 'Cancelled' : !S.issued ? (S.ref ? 'With underwriter' : 'Not issued') : S.lapsed ? 'Lapsed' : S.grace ? 'In grace' : 'Active';
+const month = () => S.led.length + S.flex.length;
+const cover = () => S.ups.reduce((a, u) => a + u.add, S.tier);
+const priceNow = () => S.ups.length ? S.ups[S.ups.length - 1].price : S.price;
+const endAge = () => (S.ups.length ? S.ups[S.ups.length - 1].age : S.age) + 10;
+const base = () => Math.round((PRICE[S.tier] || 0) * S.load);
+
+function forecast(top, price) {
+  let k = 0, short = 0;
+  for (let i = 0; i < 12; i++) {
+    const m = mult(i + 1);
+    if (i && m < .7 - 1e-9) {
+      if (k >= price) k -= price;
+      else short++;
+    }
+    if (m >= SPEND) k += top;
+  }
+  return { bal: k, short };
+}
+
+function recTop(price) {
+  for (let t = 5; t <= 400; t += 5) {
+    const f = forecast(t, price);
+    if (!f.short && f.bal >= 4 * price) return t;
+  }
+  return 400;
+}
+
+const setTop = () => { if (!S.tuSet && S.tier) S.tu = recTop(base()); };
+function short(m, phase) { S.grace = true; S.gm = m; S.gph = phase; }
+
+function step1() {
+  const i = S.led.length, m = mult(i + 1);
+  if (i >= 12 || S.grace || S.lapsed || S.cancelled) return;
+  let k = 'a', t = 'Autopay';
+  if (i == 0) t = 'First pay';
+  else if (m < SPEND) {
+    if (m >= .7 - 1e-9) { k = 'r'; t = 'Retry'; }
+    else if (S.pocket >= S.price) {
+      k = 'pd'; t = 'Pocket'; S.pocket -= S.price;
+      log('Month ' + (i + 1), `Usual spending emptied the main account, so Autopay failed. The Pocket paid ${inr(S.price)}.`);
+    } else return short(m, 'y');
+  }
+  if (m >= SPEND) S.pocket += S.tu;
+  S.led.push({ k, t });
+  S.sh.push(S.steps * (1 + .1 * PAT[i]));
+}
+
+function graceEnd(pay) {
+  const y = S.gph == 'y', a = y ? S.led : S.flex, mo = y ? a.length + 1 : 13 + a.length;
+  S.grace = false;
+  if (y) S.sh.push(S.steps * (1 + .1 * PAT[a.length]));
+  if (pay) {
+    a.push({ k: 'gr', t: 'By hand' });
+    log('Month ' + mo, `Autopay failed and the Pocket was short. ${inr(S.price)} paid by hand within the 15-day grace period.`);
+    if (!y) leanRun();
+  } else {
+    a.push({ k: 'lp', t: 'Lapsed' });
+    S.lapsed = true;
+    log('Month ' + mo, 'The 15-day grace period ended unpaid. The policy lapsed.');
+    if (!y) { while (a.length < S.gap) a.push({ k: 'lp', t: 'Lapsed' }); S.flexed = true; }
+  }
+}
+
+function renew() {
+  const p = parts();
+  S.disc = p.st + p.ck + p.sk;
+  S.renewed = true;
+  S.old = S.price;
+  S.price = Math.round(S.price * (1 - S.disc / 100));
+  log('Month 12', `Renewed at ${inr(S.price)} a month, ${S.disc.toFixed(1)}% less. ${inr(S.pocket)} in the Pocket.`);
+}
+
+function lean() { S.leanOn = true; S.pk0 = S.pocket; log('Month 13', 'Income stops.'); leanRun(); }
+function leanRun() {
+  while (S.flex.length < S.gap) {
+    if (S.pocket >= S.price) { S.pocket -= S.price; S.flex.push({ k: 'pd', t: 'Pocket' }); }
+    else return short(0, 'l');
+  }
+  S.flexed = true;
+  log('Month ' + (12 + S.gap), `Income is back after ${S.gap} month${S.gap > 1 ? 's' : ''}. The Pocket paid ${S.flex.filter(x => x.k == 'pd').length} of them, and cover never stopped.`);
+}
+
+const dueN = () => S.led.concat(S.flex).filter(x => x.k == 'lp' && !x.ok).length;
+function revive(ok) {
+  if (!ok) {
+    S.revRef = true;
+    log('Month ' + (month() + 1), 'Health changed since the policy lapsed. The revival went to an underwriter, and cover stays off meanwhile.');
+    return;
+  }
+  const n = dueN(), due = n * S.price;
+  S.led.concat(S.flex).forEach(x => { if (x.k == 'lp') x.ok = 1; });
+  S.lapsed = false;
+  S.revived += due;
+  log('Month ' + (month() + 1), `Health declared again and ${inr(due)} of missed premiums paid. Cover restored after a ${n}-month gap.`);
+}
+
+const rate = (c, a) => (Math.min(c, 50) * 12 + Math.max(0, c - 50) * 9) * (1 + .03 * Math.max(0, a - 28)) * S.load * (1 - S.disc / 100);
+function offer() {
+  const e = EV[S.ev];
+  if (!e) return null;
+  const inc = S.inf * Math.pow(1.08, e[1]);
+  const age = S.age + e[1];
+  const cap = Math.min(150, Math.floor(inc * 300 / 1e5 / 5) * 5);
+  const add = Math.max(0, Math.min(e[2], cap - cover()));
+  const tot = cover() + add;
+  return { e, age, inc, add, tot, pr: Math.round(rate(tot, age)), lim: add < e[2] };
+}
+
+function takeUp(w) {
+  const o = offer();
+  if (w == 'y' && o.add) {
+    const old = priceNow();
+    S.ups.push({ age: o.age, add: o.add, price: o.pr, old });
+    log('Age ' + o.age, `${o.e[0]}: converts to a new ten-year plan of ${lk(o.tot)} at ${inr(o.pr)} a month, ${o.tot <= 50 ? 'on a fresh health declaration' : 'after full underwriting'}.`);
+  } else {
+    log('Age ' + o.age, w == 'h' ? `${o.e[0]}: health has changed, so the increase went to an underwriter. Existing cover of ${lk(cover())} is untouched.` : `${o.e[0]}: cover kept at ${lk(cover())}.`);
+  }
+  S.hist.push({ at: o.e[1] * 12, c: cover(), p: priceNow(), a: o.age });
+  S.ev++;
+}
+
+function pnl() {
+  const ok = x => x.k != 'lp';
+  const y = S.led.filter(ok).length, f = S.flex.filter(ok).length, p0 = S.old || S.price;
+  let mo = S.led.length + S.flex.length, prem = y * p0 + f * S.price + S.revived;
+  let cl = (y + f) * S.tier * 80 / 12, sv = (y + f) * 280 / 12, up = 0, c = S.tier, p = S.price, ag = S.age;
+  if (!S.lapsed) S.hist.forEach(h => {
+    const d = Math.max(0, h.at - mo);
+    prem += d * p;
+    cl += d * c * 80 / 12 * (1 + .03 * Math.max(0, ag - 28));
+    sv += d * 280 / 12;
+    mo = Math.max(mo, h.at);
+    if (h.c > c) up += (h.p - p) * 12 * .25;
+    c = h.c; p = h.p; ag = h.a;
+  });
+  return { mo, prem, cost: cl + sv, up, net: prem - cl - sv - up - (S.issued ? M.cac : 0) };
+}
+
+function sim() {
+  let s = 7;
+  const R = () => {
+    s |= 0; s = s + 0x6D2B79F5 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  let a = 0, b = 0;
+  const N = 2000, P = 249;
+  for (let n = 0; n < N; n++) {
+    const v = .05 + R() * .65, top = 85 + v * 250;
+    let A = 1, B = 1, k = 0;
+    for (let i = 1; i <= 12; i++) {
+      const m = 1 + v * (R() * 2 - 1), q = R(), h = R() * 100 < S.ha, d = R() * 100 < S.ad;
+      if (q < .012) A = B = 0;
+      if (i > 1 && m < .7) {
+        if (!h) A = 0;
+        if (k >= P) k -= P;
+        else if (!h) B = 0;
+      }
+      if (m >= SPEND && d) k += top;
+    }
+    a += A; b += B;
+  }
+  return [a / N * 100, b / N * 100];
+}
+
+/* =====================================================================
+   UI Helpers & Icons
+   ===================================================================== */
+const PER_ICONS = [
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>',
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>',
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 17h4l3-7h-4l-2-3H7"/></svg>',
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l9-16H3l9 16z"/><circle cx="12" cy="11" r="1.5"/></svg>'
+];
+
+const GLYPH = { a: '✓', r: '↻', pd: '◈', gr: '!', lp: '✕', '': '·' };
+const L = a => a.map((x, i) =>
+  `<div class="led-cell ${x.k}" title="Month ${i + (a.off || 1)}: ${esc(x.t)}">
+     <b>M${i + (a.off || 1)}</b>
+     <span class="led-glyph" aria-hidden="true">${GLYPH[x.k] || '·'}</span>
+     <span>${esc(x.t)}</span>
+   </div>`
+).join('');
+
+const NAV = ['Verify', 'Subscribe', 'Live and earn', 'Flex and scale', 'Jury view'];
+const doneOf = () => [S.done && (!quote().why || S.manual), S.issued, S.renewed, S.flexed && !S.lapsed, false];
+const can = i => i == 0 || doneOf()[i - 1] || (i == 4 && S.issued && (S.flexed || S.lapsed || S.cancelled));
+
+function syncSlider(el) {
+  el.style.setProperty('--attr-min', el.min === '' ? 0 : el.min);
+  el.style.setProperty('--attr-max', el.max === '' ? 100 : el.max);
+  el.style.setProperty('--control-value', el.value);
+}
+
+/* Status styling helper */
+function statusMeta(st) {
+  if (st === 'Active') return ['ok', '●'];
+  if (st === 'In grace' || st === 'With underwriter') return ['warn', '▲'];
+  if (st === 'Lapsed' || st === 'Cancelled') return ['err', '✕'];
+  return ['idle', '○'];
+}
+
+/* Tooltip helper for interactive SVG charts */
+const tip = $('chartTip');
+function showTip(ev, title, body) {
+  tip.innerHTML = `<strong>${esc(title)}</strong>${esc(body)}`;
+  tip.classList.add('show');
+  const rect = ev.target.getBoundingClientRect();
+  const half = Math.max(90, tip.offsetWidth / 2) + 12;
+  const x = Math.min(window.innerWidth - half, Math.max(half, rect.left + rect.width / 2));
+  const y = Math.max(64, rect.top);
+  tip.style.left = x + 'px';
+  tip.style.top = y + 'px';
+}
+function hideTip() { tip.classList.remove('show'); }
+
+document.addEventListener('pointerover', e => {
+  const el = e.target.closest('[data-tip-title]');
+  if (el) showTip(e, el.dataset.tipTitle, el.dataset.tipBody || '');
+});
+document.addEventListener('pointerout', e => {
+  if (e.target.closest('[data-tip-title]')) hideTip();
+});
+document.addEventListener('focusin', e => {
+  const el = e.target.closest('[data-tip-title]');
+  if (el) showTip(e, el.dataset.tipTitle, el.dataset.tipBody || '');
+});
+document.addEventListener('focusout', e => {
+  if (e.target.closest('[data-tip-title]')) hideTip();
+});
+window.addEventListener('scroll', hideTip, { passive: true });
+
+/* Focus preservation across renders */
+const keyOf = e => !e || e == document.body ? null : e.id ? '#' + e.id : Object.keys(e.dataset || {}).length ? '[data-' + Object.keys(e.dataset)[0] + '="' + Object.values(e.dataset)[0] + '"]' : null;
+
+function render() {
+  const key = keyOf(document.activeElement);
+  draw();
+  if (key && (!document.activeElement || document.activeElement == document.body)) {
+    const e = document.querySelector(key);
+    if (e && !e.disabled && e.offsetParent) e.focus({ preventScroll: true });
+    else {
+      const c = document.querySelector(`#s${S.t} .phone-body .cta:not(:disabled)`) || $('next');
+      c && !c.disabled && c.focus({ preventScroll: true });
+    }
+  }
+  if (render.t != S.t) {
+    render.t = S.t;
+    const n = document.querySelector('nav.step-nav [aria-current]');
+    n && n.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  typeof syncNavFade === 'function' && syncNavFade();
+}
+
+/* =====================================================================
+   Main Draw Routine (rebuilt UI, exact state bindings)
+   ===================================================================== */
+function draw() {
+  const q = quote(), me = S.p < 0 ? null : PER[S.p], D = doneOf(), nm = me ? me.s : 'This customer';
+  const lock = S.issued || !!S.ref, max = S.manual ? 15 : q.max;
+
+  // Step Navigation
+  $('nav').innerHTML = NAV.map((n, i) => {
+    const isSel = i == S.t, isDone = D[i], isJury = i == 4;
+    const badgeContent = isDone ? '✓' : (isJury ? '★' : (i + 1));
+    return `<button type="button" data-t="${i}" class="${isDone ? 'is-done' : ''} ${isJury ? 'is-jury' : ''}" ${isSel ? 'aria-current="step"' : ''} aria-selected="${isSel}" ${can(i) ? '' : 'disabled'}>
+      <span class="step-badge" aria-hidden="true">${badgeContent}</span>
+      <span>${n}</span>
+    </button>`;
+  }).join('');
+
+  for (let i = 0; i < 5; i++) $('s' + i).hidden = i != S.t;
+
+  // Play/Stop header button
+  const autoBtn = $('auto');
+  autoBtn.classList.toggle('is-playing', S.auto);
+  autoBtn.innerHTML = S.auto
+    ? '<span class="play-dot" aria-hidden="true"></span><span>Stop</span>'
+    : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l11-7z"/></svg><span>Play the whole journey</span>';
+
+  // Bottom Pager
+  $('back').disabled = S.t == 0;
+  $('next').hidden = S.t == 4;
+  $('next').disabled = !can(S.t + 1);
+  $('pagerInfo').textContent = innerWidth < 520 ? `${S.t + 1} / 5` : `Step ${S.t + 1} of 5 · ${NAV[S.t]}`;
+
+  // Live Telemetry Rail
+  const la = S.hist.length ? S.hist[S.hist.length - 1].a : 0;
+  const stNow = status();
+  const [stCls, stDot] = statusMeta(stNow);
+  const coverOff = S.lapsed || S.cancelled;
+  $('rail').innerHTML = `
+    <div class="rail-metrics">
+      <div class="rail-cell">
+        <span class="rail-label">Customer</span>
+        <span class="rail-value is-text">${esc(me ? me.s : 'Custom')}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">Policy status</span>
+        <span class="rail-status-pill ${stCls}"><span aria-hidden="true">${stDot}</span>${esc(stNow)}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">${coverOff ? 'Cover (off)' : 'Cover'}</span>
+        <span class="rail-value ${coverOff ? 'is-off' : ''}">${S.issued ? lk(cover()) : '–'}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">A month</span>
+        <span class="rail-value">${S.issued ? inr(priceNow()) : '–'}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">In the Pocket</span>
+        <span class="rail-value is-pocket">${S.issued ? inr(S.pocket) : '–'}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">Timeline</span>
+        <span class="rail-value">${la ? 'Age ' + la : S.issued ? 'Month ' + Math.max(1, month()) : 'Day 0'}</span>
+      </div>
+      <div class="rail-cell">
+        <span class="rail-label">Plan runs to</span>
+        <span class="rail-value">${S.issued ? 'Age ' + endAge() : '–'}</span>
+      </div>
+    </div>
+    ${(S.issued || S.ref) ? `
+      <div class="rail-actions">
+        ${S.issued ? '<button type="button" class="btn danger-outline sm-btn" id="worst">What if the worst happens now?</button>' : ''}
+        <button type="button" class="btn sm-btn" id="over">Start over</button>
+      </div>` : ''}
+  `;
+
+  // Sync static form controls + custom slider tracks
+  for (const k of ['age', 'inf', 'vol', 'steps', 'tu', 'gap', 'co', 'pe', 'up', 'nom', 'nn', 'na', 'ap', 'di', 'cl', 'ad', 'ha']) {
+    const el = $(k);
+    if (el.value != S[k]) el.value = S[k];
+    if (el.type === 'range') syncSlider(el);
+  }
+  for (const k of ['abha', 'use', 'conf']) $(k).checked = S[k];
+
+  const o = {
+    oAge: S.age + ' yrs',
+    oInf: inr(S.inf),
+    oVol: '±' + S.vol + '%',
+    oSt: S.steps.toLocaleString('en-IN'),
+    oTu: S.tu === 0 ? 'Paused (₹0)' : inr(S.tu) + '/mo',
+    oGap: S.gap + (S.gap == 1 ? ' mo' : ' mos'),
+    oCo: S.co.toFixed(1) + '%',
+    oPe: S.pe + '%',
+    oUp: S.up + '%',
+    oDi: S.di + '%',
+    oCl: S.cl.toFixed(2),
+    oAd: S.ad + '%',
+    oHa: S.ha + '%'
+  };
+  for (const k in o) $(k).textContent = o[k];
+
+  // Update aria-valuetext for accessible sliders
+  $('age').setAttribute('aria-valuetext', S.age + ' years');
+  $('inf').setAttribute('aria-valuetext', inr(S.inf) + ' per month');
+  $('vol').setAttribute('aria-valuetext', 'plus or minus ' + S.vol + ' percent');
+  $('tu').setAttribute('aria-valuetext', S.tu === 0 ? 'paused' : inr(S.tu) + ' a month');
+  $('gap').setAttribute('aria-valuetext', S.gap + ' months without income');
+
+  // ---------- STEP 1: VERIFY ----------
+  for (const k of ['age', 'inf', 'vol']) $(k).disabled = S.busy || lock;
+  $('per').innerHTML = PER.map((p, i) => `
+    <button type="button" class="persona-btn" data-p="${i}" aria-pressed="${i == S.p}" ${S.busy ? 'disabled' : ''}>
+      <span class="persona-avatar" aria-hidden="true">${PER_ICONS[i]}</span>
+      <span class="persona-main">
+        <span class="persona-title">${p.n}</span>
+        <span class="persona-meta">Age ${p.age} · ${inr(p.inf)}/mo · ±${p.vol}% swing</span>
+      </span>
+      <span class="persona-check" aria-hidden="true">✓</span>
+    </button>
+  `).join('');
+
+  $('run').disabled = S.busy || S.done;
+  $('run').textContent = S.done ? '✓ Consent given' : 'Review and give consent';
+
+  const c = me || PER[1];
+  $('tS').textContent = c.st;
+  $('tL').innerHTML = c.l.map(x => `<li>${x}</li>`).join('');
+
+  if (!S.busy) {
+    if (!S.done) {
+      $('aa').innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="card-eyebrow">Behind the screen</div>
+            <h3>Consent-first Account Aggregator check</h3>
+          </div>
+          <span class="badge info">Waiting</span>
+        </div>
+        <p class="sm" style="font-size:0.94rem">With one-time consent, the Account Aggregator (AA) sends only the last 12 months of bank inflows and dates—never what you spend or where. SBI Life scores income steadiness in seconds.</p>
+        <div class="kpi-grid" style="margin-top:16px">
+          <div class="kpi"><b>12 mo</b><span>Deposit history fetched once</span></div>
+          <div class="kpi"><b>0 docs</b><span>No payslips, Form 16, or ITRs</span></div>
+          <div class="kpi"><b>₹15–25L</b><span>Instant starter cover band</span></div>
+        </div>
+      `;
+    } else {
+      const mx = Math.max(...q.h, q.av * 1.05);
+      const circ = 2 * Math.PI * 44;
+      const offset = circ * (1 - q.score / 100);
+      const gaugeColor = q.score >= 70 ? '#08633E' : q.score >= 50 ? '#00708F' : '#C2145F';
+      const sm = innerWidth < 600;
+      const baseY = 178;
+      const chartH = 144;
+      const yThr = baseY - (q.av * SPEND / mx) * chartH;
+      const bars = q.h.map((v, idx) => {
+        const bh = Math.max(4, (v / mx) * chartH);
+        const x = 14 + idx * 45;
+        const y = baseY - bh;
+        const isShort = v < q.av * SPEND;
+        const fill = isShort ? '#D6196A' : '#00A0DC';
+        const showTick = !sm || idx % 2 === 0;
+        return `<g tabindex="0" data-tip-title="Month ${idx + 1}" data-tip-body="${inr(v)} (${isShort ? 'below' : 'above'} 85% spend line)">
+          <rect x="${x}" y="${y.toFixed(1)}" width="31" height="${bh.toFixed(1)}" rx="6" fill="${fill}" opacity="${isShort ? '0.92' : '0.88'}"/>
+          ${showTick ? `<text x="${x + 15.5}" y="${sm ? 200 : 196}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${sm ? 14 : 11}" font-weight="${sm ? 600 : 400}" fill="#52546C">M${idx + 1}</text>` : ''}
+        </g>`;
+      }).join('');
+
+      $('aa').innerHTML = `
+        <div class="card-head">
+          <div>
+            <div class="card-eyebrow">Behind the screen · AA report verified</div>
+            <h3>12 months of bank inflows</h3>
+          </div>
+          <span class="badge ${q.why && !S.manual ? 'mid' : 'ok'}">${q.why && !S.manual ? '▲ Referred, not instant' : '✓ Approved up to ' + lk(max)}</span>
+        </div>
+
+        <div class="aa-hero-row">
+          <div class="score-gauge" role="img" aria-label="Consistency score ${q.score} of 100">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="#EAE7F5" stroke-width="9"/>
+              <circle cx="50" cy="50" r="44" fill="none" stroke="${gaugeColor}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+            </svg>
+            <div class="score-gauge-center"><b>${q.score}</b><span>of 100</span></div>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi"><b>${inr(q.av)}</b><span>Average month</span></div>
+            <div class="kpi"><b>${inr(q.low)}</b><span>Weakest month</span></div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <svg viewBox="0 0 560 ${sm ? 214 : 208}" role="img" aria-label="Twelve monthly inflows, weakest ${inr(q.low)}">
+            <line x1="8" y1="${baseY}" x2="552" y2="${baseY}" stroke="#DDD9EC" stroke-width="1"/>
+            ${bars}
+            <line x1="8" y1="${yThr.toFixed(1)}" x2="552" y2="${yThr.toFixed(1)}" stroke="#8B3059" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <g transform="translate(${sm ? 314 : 350}, ${Math.max(4, yThr - (sm ? 32 : 28)).toFixed(1)})">
+              <rect x="0" y="0" width="${sm ? 238 : 202}" height="${sm ? 26 : 22}" rx="13" fill="#FFFFFF" stroke="#C98CA8" stroke-width="1.2"/>
+              <text x="${sm ? 119 : 101}" y="${sm ? 17 : 14.5}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${sm ? 12.5 : 10.2}" font-weight="700" fill="#8B3059">${sm ? '85% line · ' : '85% spend line · '}${inr(q.av * SPEND)}</text>
+            </g>
+          </svg>
+        </div>
+        <div class="chart-legend">
+          <span><i style="background:#00A0DC"></i>Covers usual spending (≥85%)</span>
+          <span><i style="background:#D6196A"></i>Shortfall month (&lt;85%)</span>
+        </div>
+
+        ${q.why && !S.manual
+          ? (q.why == 'age'
+            ? `<div class="callout warn">The starter plan is for ages 21 to 28. From 29, SBI Life’s standard term plans fit better, and this data can move with the application.</div>`
+            : `<div class="callout warn">Income swings too much for an instant yes. A person reviews the same data; our service target is three working days.</div><button type="button" class="btn magenta" id="man" style="margin-top:14px">See the underwriter’s decision</button>`)
+          : `<div class="callout ok">${S.manual
+            ? 'Approved by an underwriter at the ₹15 lakh starting level.'
+            : 'Everyone who passes can take ₹15 lakh, at most 8.3 times yearly inflow at our ₹15,000 minimum. Yearly inflow × 6 × score unlocks ₹20 and ₹25 lakh. Here it gives <strong>' + inr(S.inf * 72 * q.score / 100) + '</strong>.'}</div>`
+        }
+      `;
+    }
+  }
+
+  // ---------- STEP 2: SUBSCRIBE ----------
+  const pr = base(), rec = S.tier ? recTop(pr) : 0, fc = S.tier ? forecast(S.tu, pr) : { bal: 0, short: 0 };
+  const mo4 = pr ? Math.floor(fc.bal / pr) : 0, minor = +S.na < 18;
+  $('l1').textContent = `${nm}’s ${inr(q.av)} average inflow and score of ${q.score} allow up to ${lk(max)}.`;
+  $('tiers').innerHTML = [15, 20, 25].map(t => `
+    <button type="button" class="tier-btn" data-c="${t}" aria-pressed="${S.tier == t}" ${t > max || lock ? 'disabled' : ''}>
+      ${t == 20 && max >= 20 ? '<span class="tier-tag">Base</span>' : ''}
+      <b>₹${t}L</b>
+      <span>${inr(PRICE[t] * S.load)}/mo</span>
+    </button>
+  `).join('');
+
+  $('surv').textContent = `On last year’s income pattern, this pays ${mo4} month${mo4 == 1 ? '' : 's'} without income after a year${fc.short ? `, but runs short ${fc.short} time${fc.short > 1 ? 's' : ''} before that` : ''}. Suggested: ${inr(rec)}.`;
+  for (const k of ['tu', 'conf']) $(k).disabled = lock;
+  $('apw').hidden = !minor;
+
+  $('qs').innerHTML = `<div class="health-box"><div class="health-title">Health declaration</div>` + QS.map(([k, t]) => `
+    <div class="health-row">
+      <span>${t}</span>
+      <span class="chips">${['Yes', 'No'].map(v => `<button type="button" data-q="${k}${v}" aria-label="${t} ${v}" aria-pressed="${S.ans[k] == v}" ${lock ? 'disabled' : ''}>${v}</button>`).join('')}</span>
+    </div>
+  `).join('') + `</div>`;
+
+  const ready = QS.every(x => S.ans[x[0]]) && S.conf && S.nn.trim() && +S.na > 0 && (!minor || S.ap.trim());
+  $('buy').textContent = S.issued ? '✓ Policy issued' : S.ref ? 'With an underwriter' : ready ? `Pay ${inr(pr)} and set up UPI Autopay` : 'Answer everything to continue';
+  $('buy').disabled = lock || !ready;
+
+  const incShare = pr / S.inf * 100;
+  $('sum').innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-eyebrow">Behind the screen</div>
+        <h3>Pricing &amp; Pocket buffer breakdown</h3>
+      </div>
+      <span class="badge info">Pocket ready</span>
+    </div>
+    ${row('Share of average income', incShare.toFixed(1) + '%')}
+    ${row('Top-up sized for this income pattern', inr(rec) + ' a month')}
+    ${row('GST saved a year, against the old 18%', inr(pr * 2.16))}
+    <div class="meter-row" style="margin-top:12px">
+      <div class="meter-top"><span>Income-gap runway after Year 1</span><b>${mo4} / 6 months</b></div>
+      <div class="meter-track"><div class="meter-fill ${mo4 >= 4 ? 'ok' : mo4 >= 2 ? '' : 'magenta'}" style="width:${Math.min(100, mo4 / 6 * 100)}%"></div></div>
+    </div>
+    <div class="callout info">The Pocket is a sub-account in the customer’s own SBI savings account, with its own mandate. Everyday payments cannot touch it, and the customer can withdraw it any time. SBI Life draws a premium only on its due date.</div>
+  `;
+
+  $('pol').innerHTML = S.issued ? `
+    <div class="policy-pass">
+      <div class="policy-pass-top">
+        <div>
+          <div class="card-eyebrow" style="color:#A6E5FF">Digital policy pass</div>
+          <h3>Policy issued</h3>
+        </div>
+        <span class="policy-pass-badge">✓ Active</span>
+      </div>
+      <div style="margin-top:10px">
+        ${row('Cover', lk(S.tier) + ' for ten years, to age ' + (S.age + 10))}
+        ${row('Nominee', `${esc(S.nn)}, ${esc(S.nom.toLowerCase())}, 100%`)}
+        ${minor ? row('Received on their behalf by', esc(S.ap)) : ''}
+        ${row('First premium', inr(pr) + ', paid')}
+        ${row('Free-look period', '30 days')}
+      </div>
+      <p class="sm" style="color:#CEC6E8;margin-top:10px">Nominee details stay editable on the phone. Cancel from Help and rights.</p>
+    </div>` : S.ref ? `
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-eyebrow">Manual review · Case FIRST-0417</div>
+          <h3>With an underwriter</h3>
+        </div>
+        <span class="badge mid">▲ Locked</span>
+      </div>
+      ${row('Reason', esc(S.ref))}
+      ${row('Decision target', 'Three working days')}
+      ${!S.seen
+        ? '<button type="button" class="btn magenta" id="dec" style="margin-top:14px">See the decision</button>'
+        : (S.ans.ill == 'Yes' || S.ans.dec == 'Yes'
+          ? '<div class="callout err">Not offered for now. A medical test is needed first. The customer gets the reason in writing, can appeal, and the branch checks eligibility for government cover.</div>'
+          : `<div class="callout warn">Approved at a tobacco rate: <strong>${inr(PRICE[S.tier] * 1.4)}</strong> a month for ${lk(S.tier)} (a 40% loading, assumed).</div><button type="button" class="btn magenta" id="acc" style="margin-top:12px">Accept and pay</button>`)}
+      <p class="sm" style="margin-top:12px">The first answers are locked, so they cannot be edited to get an instant yes.</p>
+    </div>` : `
+    <div class="card">
+      <div class="card-eyebrow">Policy status</div>
+      <h3>Not issued yet</h3>
+      <p class="sm" style="margin-top:6px">Complete the nominee details and health declaration on the phone to issue instantly. A “yes” in the health declaration routes the case to a human underwriter.</p>
+    </div>`;
+
+  // ---------- STEP 3: LIVE AND EARN ----------
+  const n = S.led.length, P = parts(), dead = S.lapsed || S.cancelled;
+  const G = `
+    <div class="callout warn">Month ${S.gph == 'y' ? n + 1 : 13 + S.flex.length}: ${S.gm ? 'usual spending emptied your account' : 'no income this month'} and the Pocket holds <strong>${inr(S.pocket)}</strong>. You are still covered for 15 days.</div>
+    <button type="button" class="cta" data-g="1">Pay ${inr(S.price)} by hand</button>
+    <button type="button" class="btn full" data-g="0">Let it lapse</button>`;
+  const RV = S.revRef
+    ? '<div class="callout warn">An underwriter is reviewing the revival. Cover is off until they decide; our target is three working days.</div>'
+    : `<div class="callout err">You are not covered. Pay <strong>${inr(dueN() * S.price)}</strong> to restart, and tell us if your health has changed.</div>
+       <button type="button" class="cta" data-r="1">Health unchanged: pay and revive</button>
+       <button type="button" class="btn full" data-r="0">My health has changed</button>`;
+  const CX = '<div class="callout err">This policy is cancelled. The Pocket money stays in your account.</div>';
+
+  $('l2').textContent = `${lk(S.tier)} at ${inr(S.old || S.price)} a month, with ${inr(S.tu)} going to the Pocket in good months.`;
+  $('y1h').textContent = S.cancelled ? 'Policy cancelled' : S.renewed ? 'Your year is complete' : S.lapsed ? 'Your cover has stopped' : S.grace ? 'Payment did not go through' : `Month ${n} of 12`;
+  $('steps').disabled = $('abha').disabled = S.renewed || dead;
+  $('y1').innerHTML = S.cancelled ? CX
+    : S.renewed ? `<div class="callout ok">Renewed at <strong>${inr(S.price)}</strong> a month. It was ${inr(S.old)}.</div>`
+    : S.lapsed ? RV
+    : S.grace ? G
+    : n < 12 ? `
+      <button type="button" class="cta" id="mo">Live the next month</button>
+      <button type="button" class="btn full" id="yr">Play the rest of the year</button>
+      <div class="callout info" style="margin-top:12px">
+        Streak: <strong>${streak()} month${streak() == 1 ? '' : 's'}</strong> above 6,000 steps.<br>
+        Pocket balance: <strong>${inr(S.pocket)}</strong>.
+      </div>`
+    : `<button type="button" class="cta" id="rn">Renew at ${inr(S.price * (1 - (P.st + P.ck + P.sk) / 100))} a month</button>`;
+
+  $('led1').innerHTML = L(S.led.concat(Array(12 - n).fill({ k: '', t: 'Pending' })));
+
+  const totalDisc = P.st + P.ck + P.sk;
+  $('ren').innerHTML = `
+    <div class="card-head">
+      <div>
+        <div class="card-eyebrow">Wellness reward engine</div>
+        <h3>${S.renewed ? 'Discount earned' : 'Discount earned so far'}</h3>
+      </div>
+      <span class="badge ok">${totalDisc.toFixed(1)}% / 15%</span>
+    </div>
+    <div class="meter-list">
+      <div class="meter-row">
+        <div class="meter-top"><span>Steps (avg ${Math.round(avg(S.sh)).toLocaleString('en-IN')}/day)</span><b>${P.st.toFixed(1)}% / 6%</b></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${P.st / 6 * 100}%"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-top"><span>Preventive check-up (result never seen)</span><b>${P.ck.toFixed(1)}% / 4%</b></div>
+        <div class="meter-track"><div class="meter-fill ok" style="width:${P.ck / 4 * 100}%"></div></div>
+      </div>
+      <div class="meter-row">
+        <div class="meter-top"><span>Longest 6,000+ step streak (${streak()} mos)</span><b>${P.sk.toFixed(1)}% / 5%</b></div>
+        <div class="meter-track"><div class="meter-fill magenta" style="width:${P.sk / 5 * 100}%"></div></div>
+      </div>
+    </div>
+    <div style="margin-top:14px">${row('Total renewal discount (capped at 15%)', totalDisc.toFixed(1) + '%')}</div>
+    <p class="sm" style="margin-top:10px">The programme budget is a 5% average. The jury view tests higher take-up.</p>
+  `;
+
+  // ---------- STEP 4: FLEX AND SCALE ----------
+  $('l3').textContent = S.renewed ? `Year 2 opens with ${inr(S.leanOn ? S.pk0 : S.pocket)} in the Pocket and a premium of ${inr(S.price)}.` : '';
+  $('gapw').hidden = S.leanOn;
+  const of = S.flexed && !dead ? offer() : null;
+  const gp = S.led.concat(S.flex).filter(x => x.k == 'lp').length;
+  $('fh').textContent = S.cancelled ? 'Policy cancelled' : S.lapsed ? 'Your cover has stopped' : S.grace ? 'Payment did not go through' : !S.leanOn ? 'Your income stops' : of ? `Age ${of.age}: ${of.e[0].toLowerCase()}` : gp ? `Cover restored after a ${gp}-month gap` : 'Covered through it all';
+
+  $('fx').innerHTML = S.cancelled ? CX
+    : S.lapsed ? RV
+    : S.grace ? G
+    : !S.leanOn ? `
+      <div class="callout info">Your Pocket can pay <strong>${Math.floor(S.pocket / (S.price || 1))}</strong> premiums before running short.</div>
+      <button type="button" class="cta" id="ln">Stop the income for ${S.gap} month${S.gap > 1 ? 's' : ''}</button>`
+    : of ? `
+      <div class="card-subtle" style="margin-top:6px;padding:10px 12px">
+        ${row('Cover now', lk(cover()))}
+        ${row('Suggested cover', lk(of.tot))}
+        ${row('New premium', inr(of.pr) + '/mo')}
+        ${row('Includes discount', S.disc.toFixed(1) + '%')}
+        ${row('Share of income then', (of.pr / of.inc * 100).toFixed(1) + '%')}
+        ${row('New 10-year plan', 'to age ' + (of.age + 10))}
+        ${row('Check needed', of.tot <= 50 ? 'Declaration + AA' : 'Full underwriting')}
+      </div>
+      ${of.lim ? '<p class="sm" style="margin-top:8px">Limited to 25 times yearly income, and ₹1.5 Cr.</p>' : ''}
+      <button type="button" class="cta" data-u="y" ${of.add ? '' : 'disabled'}>Health unchanged: raise my cover</button>
+      <button type="button" class="btn full" data-u="h">My health has changed</button>
+      <button type="button" class="btn full" data-u="n">Keep it as it is</button>`
+    : `<div class="callout ok">${lk(cover())} of cover from a ${lk(S.tier)} start, running to age ${endAge()}.${gp ? ` A death during the ${gp}-month gap would have paid nothing.` : ''}</div>`;
+
+  const fl = S.flex.concat(Array(Math.max(0, S.gap - S.flex.length)).fill({ k: '', t: 'Pending' }));
+  fl.off = 13;
+  $('led2').innerHTML = L(fl);
+  const nf = Array.from({ length: S.gap }, () => ({ k: 'lp', t: 'Lapsed' }));
+  nf.off = 13;
+  $('led3').innerHTML = L(nf);
+
+  // Upgraded Cover Through Life SVG Chart
+  const smChart = innerWidth < 600;
+  const cs = [];
+  for (let a = S.age; a <= S.age + 12; a++) {
+    cs.push([a, a >= endAge() || !S.issued ? 0 : S.tier + S.ups.reduce((s, u) => s + (a >= u.age ? u.add : 0), 0)]);
+  }
+  const yTicks = [0, 50, 100, 150];
+  const gridLines = yTicks.map(v => {
+    const yy = 205 - (v / 160) * 165;
+    const lbl = v === 0 ? '₹0' : (v >= 100 ? (v / 100) + 'Cr' : v + 'L');
+    return `<line x1="${smChart ? 58 : 42}" x2="770" y1="${yy}" y2="${yy}" stroke="${v === 0 ? '#C5C1D8' : '#ECEAF4'}" stroke-width="1"/>
+            <text x="${smChart ? 50 : 34}" y="${yy + 5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${smChart ? 18 : 11}" fill="#52546C">${lbl}</text>`;
+  }).join('');
+
+  $('cv').innerHTML = `<svg viewBox="0 0 780 ${smChart ? 256 : 242}" role="img" aria-label="Cover by age">
+    ${gridLines}
+    ${cs.map(([a, v], i) => {
+      const h = (v / 160) * 165;
+      const x = (smChart ? 64 : 52) + i * (smChart ? 54 : 55);
+      const s = !i || v != cs[i - 1][1];
+      const fill = v === 0 ? '#EAE7F5' : v <= 25 ? '#00A0DC' : v <= 50 ? '#5B3FA0' : '#280071';
+      const valTxt = v ? (v >= 100 ? '₹' + (v / 100) + 'Cr' : '₹' + v + 'L') : 'Ends';
+      const showAge = !smChart || i % 2 === 0;
+      return `<g tabindex="0" data-tip-title="Age ${a}" data-tip-body="${v ? lk(v) + ' active cover' : 'Starter term ended'}">
+        <rect x="${x}" y="${205 - Math.max(v ? 4 : 3, h)}" width="40" height="${Math.max(v ? 4 : 3, h)}" rx="6" fill="${fill}"/>
+        ${showAge ? `<text x="${x + 20}" y="${smChart ? 236 : 226}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${smChart ? 19 : 12}" fill="#52546C">${a}</text>` : ''}
+        ${s ? `<text x="${x + 20}" y="${195 - h}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${smChart ? 20 : 12}" font-weight="700" fill="${v ? '#141226' : '#9E1F18'}">${valTxt}</text>` : ''}
+      </g>`;
+    }).join('')}
+  </svg>
+  <div class="chart-legend">
+    <span><i style="background:#00A0DC"></i>Starter (≤₹25L)</span>
+    <span><i style="background:#5B3FA0"></i>Step-up (₹26–50L)</span>
+    <span><i style="background:#280071"></i>Full protection (&gt;₹50L)</span>
+  </div>`;
+  $('cvn').textContent = 'Each increase converts the plan into a new ten-year term, priced at the age reached. Without one, the starter ends after ten years. Income is assumed to grow 8% a year.';
+
+  // ---------- STEP 5: JURY VIEW ----------
+  const tk = (S.old || S.price || 249) * 12;
+  const lu = S.ups.length ? S.ups[0].price * 12 * .279 : S.ev ? 0 : M.upv;
+  const B = { ...M, claims: 2000 * S.cl, disc: S.di / 100 };
+  const K = S.use && S.issued ? { ...B, ticket: tk, claims: S.tier * 100 * S.cl, disc: S.renewed ? S.disc / 100 : S.di / 100, upv: lu } : B;
+  const pl = pnl();
+
+  $('ch1').textContent = S.issued ? `${nm}, after ${pl.mo < 36 ? pl.mo + ' months' : Math.round(pl.mo / 12) + ' years'}` : 'No policy yet';
+  $('cpl').innerHTML = kp([
+    [inr(pl.prem), 'premiums collected'],
+    [inr(-pl.cost), 'expected claims, perks and servicing'],
+    [inr(-(S.issued ? M.cac : 0) - pl.up), 'cost to acquire and upgrade'],
+    [inr(pl.net), 'net to SBI Life so far', pl.net >= 0 ? 'is-lift' : '']
+  ]);
+
+  const y = run(S.co, S.pe, S.up, K), b = run(...SC.Base), u = unit(S.pe, S.up, K);
+  const add = y.reduce((s, x) => s + x.adds, 0);
+  let cu = 0, pk = 0;
+  y.forEach(x => { cu += x.net; pk = Math.min(pk, cu); });
+
+  $('scn').innerHTML = Object.keys(SC).map(k => `<button type="button" data-s="${k}" aria-pressed="${k == S.sc}">${k}</button>`).join('');
+
+  const cr1 = K.claims / K.ticket * 100;
+  $('gate').innerHTML = `
+    <span class="badge ${S.pe < 70 ? 'no' : 'ok'}">${S.pe < 70 ? '✕' : '✓'} Persistency ${S.pe}%: ${S.pe < 70 ? 'below' : 'above'} the 70% floor</span>
+    <span class="badge ${cr1 > 70 ? 'no' : 'ok'}">${cr1 > 70 ? '✕' : '✓'} Claims ratio ${cr1.toFixed(0)}%: ${cr1 > 70 ? 'above' : 'within'} the 70% limit</span>
+    <span class="sm">Third gate, 25% of consents becoming policies: measured in the pilot, not modelled.</span>
+    ${S.pe < 70 || cr1 > 70 ? '<div class="kill-alert"><span aria-hidden="true">⚠</span>Kill-switch triggered: pause new sales</div>' : ''}
+  `;
+
+  // Monte Carlo comparison with visual survival bars
+  const mc = sim();
+  S.mc = mc;
+  const lift = mc[1] - mc[0];
+  $('mc').innerHTML = `
+    <div class="mc-bars">
+      <div class="mc-bar-row">
+        <span class="mc-bar-label">Still active without the Pocket</span>
+        <span class="mc-bar-val">${mc[0].toFixed(0)}%</span>
+        <div class="meter-track"><div class="meter-fill muted" style="width:${mc[0]}%"></div></div>
+      </div>
+      <div class="mc-bar-row">
+        <span class="mc-bar-label">Still active with the Pocket</span>
+        <span class="mc-bar-val">${mc[1].toFixed(0)}%</span>
+        <div class="meter-track"><div class="meter-fill" style="width:${mc[1]}%"></div></div>
+      </div>
+    </div>
+    <div class="kpi is-lift">
+      <b>+${lift.toFixed(0)} pts</b>
+      <span>Lift for uneven earners (the deck assumes 10 across all customers)</span>
+    </div>
+  `;
+
+  // Upgraded 5-Year Active Policies Area + Line Chart
+  const mxa = Math.max(12, y[4].active, b[4].active) * 1.16;
+  const baseLineY = 246;
+  const plotH = 204;
+  const X = i => 56 + i * 136;
+  const Y = v => baseLineY - (v / mxa) * plotH;
+  const pathPts = z => z.map((q, i) => `${X(i)},${Y(q.active).toFixed(1)}`).join(' ');
+  const areaD = `M${X(0)},${baseLineY} ` + y.map((q, i) => `L${X(i)},${Y(q.active).toFixed(1)}`).join(' ') + ` L${X(4)},${baseLineY} Z`;
+  const gridSteps = 4;
+  const smCh = innerWidth < 600;
+  const yGrid = Array.from({ length: gridSteps + 1 }, (_, i) => {
+    const val = (mxa / gridSteps) * i;
+    const yy = Y(val);
+    return `<line x1="${smCh ? 54 : 48}" x2="616" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${i === 0 ? '#C5C1D8' : '#ECEAF4'}" stroke-width="1"/>
+            <text x="${smCh ? 46 : 40}" y="${(yy + 5).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="${smCh ? 15 : 11}" fill="#52546C">${val.toFixed(0)}L</text>`;
+  }).join('');
+
+  $('ch').innerHTML = `<svg viewBox="0 0 640 ${smCh ? 290 : 282}" role="img" aria-label="Active policies over five years">
+    <defs>
+      <linearGradient id="areaPink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D6196A" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#D6196A" stop-opacity="0.01"/>
+      </linearGradient>
+    </defs>
+    ${yGrid}
+    <path d="${areaD}" fill="url(#areaPink)"/>
+    <polyline points="${pathPts(b)}" fill="none" stroke="#85809E" stroke-width="2.2" stroke-dasharray="6 5"/>
+    <polyline points="${pathPts(y)}" fill="none" stroke="#D6196A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    ${y.map((q, i) => `
+      <g tabindex="0" data-tip-title="Year ${i + 1}" data-tip-body="${q.active.toFixed(1)}L active · ${q.adds.toFixed(1)}L new · ${cr(q.arr)} ARR · ${cr(q.net)} net">
+        <circle cx="${X(i)}" cy="${Y(q.active).toFixed(1)}" r="16" fill="transparent"/>
+        <circle cx="${X(i)}" cy="${Y(q.active).toFixed(1)}" r="${smCh ? 6.5 : 5.5}" fill="#FFFFFF" stroke="#D6196A" stroke-width="3"/>
+        <text x="${X(i)}" y="${(Y(q.active) - (smCh ? 15 : 13)).toFixed(1)}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${smCh ? 17 : 12.5}" font-weight="700" fill="#141226">${q.active.toFixed(1)}</text>
+        <text x="${X(i)}" y="${smCh ? 274 : 268}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="${smCh ? 16 : 12}" font-weight="600" fill="#52546C">Y${i + 1}</text>
+      </g>`).join('')}
+  </svg>`;
+
+  const deltaY5 = y[4].active - b[4].active;
+  const deltaArr = y[4].arr - b[4].arr;
+  $('chDelta').innerHTML = `
+    <div>
+      <b class="${deltaY5 >= 0 ? 'pos' : 'neg'}">${deltaY5 >= 0 ? '+' : '−'}${Math.abs(deltaY5).toFixed(1)}L</b>
+      <span>Year 5 vs base case</span>
+    </div>
+    <div>
+      <b class="${deltaArr >= 0 ? 'pos' : 'neg'}">${deltaArr >= 0 ? '+' : '−'}₹${Math.abs(deltaArr).toFixed(0)} Cr</b>
+      <span>Year 5 ARR vs base</span>
+    </div>
+    <div>
+      <b>${cr(y.reduce((s, x) => s + x.net, 0))}</b>
+      <span>5-yr cumulative net</span>
+    </div>`;
+
+  $('jk').innerHTML = kp([
+    [y[4].active.toFixed(1) + ' lakh', 'active policies, Year 5', 'is-hero'],
+    [cr(y[2].arr), 'run-rate premium, Year 3'],
+    [cr(y[4].net), 'net programme result, Year 5', y[4].net >= 0 ? 'is-lift' : ''],
+    [u.ratio.toFixed(1) + 'x', '10-year LTV : CAC', u.ratio >= 3 ? 'is-lift' : ''],
+    [u.pb ? 'Month ' + u.pb : 'Over 10 years', 'CAC payback'],
+    [cr(-pk), 'peak funding over 5 years'],
+    [cr(add * u.ltv / 100), '10-year LTV pipeline, Years 1–5 sales'],
+    ['₹1,100 vs ₹2,400', 'CAC: digital vs agent-led (assumed)']
+  ]);
+
+  $('jt').innerHTML = '<thead><tr><th>Metric</th>' + y.map((_, i) => `<th>Year ${i + 1}</th>`).join('') + '</tr></thead><tbody>' +
+    [
+      ['New policies (lakh)', x => x.adds.toFixed(1), false],
+      ['Active policies (lakh)', x => x.active.toFixed(1), false],
+      ['Run-rate premium (₹ Cr)', x => x.arr.toFixed(0), false],
+      ['Net result (₹ Cr)', x => (x.net < 0 ? '−' : '') + Math.abs(x.net).toFixed(0), true]
+    ].map(([name, fn, signed]) =>
+      `<tr><td>${name}</td>${y.map(x => {
+        const cls = signed ? (x.net < 0 ? 'neg' : 'pos') : '';
+        return `<td class="${cls}">${fn(x)}</td>`;
+      }).join('')}</tr>`
+    ).join('') + '</tbody>';
+
+  $('asm').textContent = `Assumptions: ${inr(K.ticket)} yearly premium, claims ${inr(K.claims)} a policy, ${(K.disc * 100).toFixed(1)}% wellness discount, ₹100 perks, ₹180 servicing, 90% yearly retention after year 1, ₹1,100 CAC, 10% discount rate, upgrades worth ${inr(K.upv)} each at SBI Life’s 27.9% H1 FY27 VNB margin. In the customer view, claims cost 0.80 per 1,000 rising 3% a year after age 28, and an upgrade costs 25% of the added yearly premium. The 2,000-customer test assumes 1.2% leave each month for other reasons and income swings of up to 70%.`;
+
+  // Audit Log
+  $('logCount').textContent = S.log.length + (S.log.length === 1 ? ' event' : ' events');
+  $('log').innerHTML = S.log.length
+    ? S.log.map(x => `<li><span class="log-when">${esc(x[0])}</span><span>${esc(x[1])}</span></li>`).join('')
+    : '<li><span class="log-when">Day 0</span><span>Nothing yet. Start with consent.</span></li>';
+}
+
+/* =====================================================================
+   Modals with Top-Layer Exit Fallback + closedby Fallback
+   ===================================================================== */
+const zz = ms => new Promise(r => setTimeout(r, ms));
+const dlg = $('dlg');
+
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) return false;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+}
+
+async function closeTopLayer(element = dlg) {
+  if (!element.open) return;
+  if (!supportsTopLayerExit()) {
+    element.setAttribute('data-closing', '');
+    const animations = element.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map(a => a.finished)),
+        new Promise(r => setTimeout(r, 400))
+      ]);
+    }
+    if (!element.hasAttribute('data-closing')) return;
+    element.removeAttribute('data-closing');
+  }
+  element.close();
+}
+
+// Intercept Esc / request-close for animated exit fallback
+dlg.addEventListener('cancel', event => {
+  if (!supportsTopLayerExit()) {
+    event.preventDefault();
+    closeTopLayer(dlg);
+  }
+});
+
+// Fallback for browsers without closedby="any"
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, d) => {
+    const r = d.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  dlg.addEventListener('pointerdown', e => { pressedOutside = outside(e, dlg); });
+  dlg.addEventListener('pointerup', e => { if (pressedOutside && outside(e, dlg)) closeTopLayer(dlg); });
+}
+
+function openModal(h) {
+  dlg.removeAttribute('data-closing');
+  dlg.innerHTML = h;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+
+const X0 = t => `<button type="button" class="btn full" id="cls">${t}</button>`;
+
+const consent = () => openModal(`
+  <div class="dlg-eyebrow">Account Aggregator Consent</div>
+  <h1 class="dlg-title" id="dh">Share your bank inflows with SBI Life?</h1>
+  <div style="margin:12px 0">
+    ${row('What', 'Deposits and dates, 12 months')}
+    ${row('Why', 'To size your cover, nothing else')}
+    ${row('How often', 'Once')}
+    ${row('Kept for', 'The application, then summary only')}
+    ${row('Not shared', 'What you spend and where')}
+  </div>
+  <p class="sm">You can refuse and use payslips or ITRs instead. You can withdraw any time in Help and rights.</p>
+  <button type="button" class="cta" id="agree" autofocus>I agree, share once</button>
+  ${X0('Not now')}
+`);
+
+function confirmDo(t, f) {
+  confirmDo.f = f;
+  openModal(`
+    <div class="dlg-eyebrow">Confirm reset</div>
+    <h1 class="dlg-title" id="dh">${esc(t)}</h1>
+    <p class="sm" style="margin-top:6px;font-size:0.94rem">This customer’s policy and history will be cleared.</p>
+    <button type="button" class="cta" id="sure">Clear and continue</button>
+    <button type="button" class="btn full" id="cls" autofocus>Keep this journey</button>
+  `);
+}
+
+const help = () => openModal(`
+  <div class="dlg-eyebrow">Grievance &amp; Policy Controls</div>
+  <h1 class="dlg-title" id="dh">Help and rights</h1>
+  <ol class="rights-list">
+    <li><b class="rnum">1</b><span>Chat in YONO, call, or visit any SBI branch.</span></li>
+    <li><b class="rnum">2</b><span>Not solved? SBI Life’s grievance officer.</span></li>
+    <li><b class="rnum">3</b><span>Still unhappy? IRDAI’s Bima Bharosa portal.</span></li>
+    <li><b class="rnum">4</b><span>Last step: the Insurance Ombudsman, free of charge.</span></li>
+  </ol>
+  ${S.done ? '<button type="button" class="btn full" id="wd">Withdraw bank-data consent</button>' : ''}
+  ${S.issued && !S.cancelled ? `<button type="button" class="btn danger-outline full" id="cxl">Cancel the policy${S.led.length < 2 ? ' and get the premium back' : ''}</button>` : ''}
+  <button type="button" class="btn full" id="cls" autofocus>Close</button>
+`);
+
+const CL = [
+  ['Tell us once', 'In YONO, at a branch, or through an agent. One case number, one named person.'],
+  ['Share documents', 'Death certificate, nominee’s ID and bank details. SBI Life already has the policy and the bank link.'],
+  ['We assess', 'Claims in the first three years get a closer check. The family sees each status change.'],
+  ['Money is paid', 'Straight to the nominee’s bank account.']
+];
+
+function worst(i = -1) {
+  const ok = !S.lapsed && !S.cancelled;
+  const who = esc(+S.na < 18 ? S.ap + ' (for ' + S.nn + ')' : S.nn);
+  if (!ok) {
+    return openModal(`
+      <div class="dlg-eyebrow">Claim Simulation</div>
+      <h1 class="dlg-title" id="dh">Nothing is payable</h1>
+      <div class="callout err" style="margin-top:8px">The policy ${S.cancelled ? 'was cancelled' : 'has lapsed'}, so there is no claim. ${S.cancelled ? '' : 'This is the outcome the Pocket is built to prevent.'} <strong>${inr(S.pocket)}</strong> in the Pocket still belongs to the family.</div>
+      <button type="button" class="btn full" id="cls" autofocus>Back to the journey</button>
+    `);
+  }
+  openModal(`
+    <div class="dlg-eyebrow">Claim Walkthrough · ${i < 3 ? 'Preview' : 'Settled'}</div>
+    <h1 class="dlg-title" id="dh">${i < 3 ? who + ' receives ' + lk(cover()) : lk(cover()) + ' paid to ' + who}</h1>
+    <p class="sm" style="font-size:0.92rem">${S.grace ? 'The policy is inside its 15-day grace period, so cover still holds.' : 'The policy is active.'} The <strong>${inr(S.pocket)}</strong> in the Pocket passes on with the savings account.</p>
+    <ol class="claim-steps">
+      ${CL.map((c, k) => `<li class="claim-step ${k <= i ? 'done' : ''}">
+        <span class="claim-num" aria-hidden="true">${k <= i ? '✓' : k + 1}</span>
+        <span><strong>${c[0]}.</strong> ${c[1]}</span>
+      </li>`).join('')}
+    </ol>
+    <p class="sm" style="margin-top:12px">Standard term-plan exclusions apply. The signed health declaration is on file, so both sides work from the same answers.</p>
+    ${i < 3 ? `<button type="button" class="cta" data-k="${i + 1}" autofocus>${i < 0 ? 'Walk through the claim' : 'Next stage'}</button>` : ''}
+    ${X0('Back to the journey')}
+  `);
+}
+
+/* =====================================================================
+   Flow Actions & Auto-Play
+   ===================================================================== */
+async function verify(tk = TOK) {
+  S.busy = true;
+  render();
+  const A = ['Consent recorded, one-time', '12 months of inflows fetched', 'Fraud and consistency checks run'];
+  for (let i = 1; i <= 3; i++) {
+    $('aa').innerHTML = `
+      <div class="card-head">
+        <div>
+          <div class="card-eyebrow">Behind the screen</div>
+          <h3>Verifying bank inflows…</h3>
+        </div>
+        <span class="badge info">Step ${i} of 3</span>
+      </div>
+      <ul class="aa-scan-list">
+        ${A.map((x, idx) => {
+          const cls = idx + 1 < i ? 'done' : idx + 1 === i ? 'active' : '';
+          const ico = idx + 1 < i ? '✓' : idx + 1 === i ? '●' : (idx + 1);
+          return `<li class="aa-scan-item ${cls}"><span class="scan-icon" aria-hidden="true">${ico}</span><span>${x}</span></li>`;
+        }).join('')}
+      </ul>`;
+    await zz(500);
+    if (tk != TOK) return;
+  }
+  const q = quote();
+  S.busy = false;
+  S.done = true;
+  log('Day 0', q.why ? `Bank data shared. Score ${q.score}. Referred to ${q.why == 'age' ? 'a standard term plan' : 'an underwriter'}.` : `Bank data shared. Score ${q.score}. Approved for up to ${lk(q.max)}, no payslip.`);
+  if (!q.why) { S.tier = q.max; setTop(); }
+  render();
+}
+
+function issue() {
+  S.issued = true;
+  S.ref = '';
+  S.price = base();
+  step1();
+  log('Day 0', `${lk(S.tier)} policy issued for ${inr(S.price)} a month. Nominee: ${S.nn}. Pocket top-up: ${inr(S.tu)}. Copy of the declaration sent.`);
+}
+
+function buy() {
+  const y = QS.filter(x => S.ans[x[0]] == 'Yes');
+  if (y.length) {
+    S.ref = { tob: 'Tobacco use', ill: 'Current treatment', dec: 'Earlier decline' }[y.find(x => x[0] != 'tob')?.[0] || 'tob'];
+    log('Day 0', `Health declaration sent to an underwriter: ${S.ref.toLowerCase()}. Answers locked.`);
+  } else issue();
+}
+
+async function auto() {
+  reset();
+  const tk = TOK;
+  S.auto = true;
+  S.t = 0;
+  const go = async (f, ms) => {
+    if (tk != TOK || !S.auto) throw 0;
+    f && await f();
+    if (tk != TOK) throw 0;
+    render();
+    await zz(ms);
+    if (tk != TOK) throw 0;
+  };
+  try {
+    await go(() => verify(tk), 2200);
+    if (quote().why == 'age') {
+      say('This customer is outside the starter ages, so the journey stops here.');
+      throw 1;
+    }
+    if (quote().why) await go(() => { S.manual = true; S.tier = 15; setTop(); log('Day 0', 'Underwriter approved ₹15 lakh.'); }, 1500);
+    await go(() => { S.t = 1; QS.forEach(x => S.ans[x[0]] = 'No'); S.conf = true; }, 1700);
+    await go(buy, 2000);
+    await go(() => { S.t = 2; }, 900);
+    while (S.led.length < 12) await go(() => { step1(); if (S.grace) graceEnd(true); }, 380);
+    await go(renew, 2200);
+    await go(() => { S.t = 3; }, 1300);
+    await go(() => { lean(); while (S.grace) graceEnd(true); }, 2600);
+    while (S.ev < 4) await go(() => takeUp('y'), 1300);
+    await go(() => { S.t = 4; }, 100);
+  } catch (e) {
+    if (e !== 0 && e !== 1) throw e;
+  }
+  if (tk == TOK) { S.auto = false; render(); }
+}
+
+const live = () => S.issued || S.ref;
+
+/* =====================================================================
+   Event Delegation
+   ===================================================================== */
+document.addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (!(id in S)) return;
+  if (S.auto) { S.auto = false; TOK++; S.busy = false; }
+  S[id] = t.type == 'checkbox' ? t.checked : t.type == 'range' ? +t.value : id == 'na' ? t.value.replace(/\D/g, '') : t.value;
+  if (['age', 'inf', 'vol'].includes(id)) { S.p = -1; reset(); }
+  if (id == 'tu') S.tuSet = true;
+  if (['co', 'pe', 'up'].includes(id)) S.sc = '';
+  render();
+});
+
+document.addEventListener('change', e => {
+  if (S.issued && ['nn', 'nom', 'na', 'ap'].includes(e.target.id)) {
+    log(month() < 2 ? 'Month 1' : 'Month ' + month(), `Nominee updated: ${S.nn}, ${S.nom.toLowerCase()}.`);
+    render();
+  }
+});
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const d = b.dataset, id = b.id;
+  const shut = () => closeTopLayer(dlg);
+
+  if (id == 'auto') {
+    if (S.auto) { S.auto = false; TOK++; S.busy = false; render(); }
+    else if (live()) confirmDo('Play a fresh journey?', auto);
+    else auto();
+    return;
+  }
+  if (S.auto) { S.auto = false; TOK++; S.busy = false; }
+
+  const pick = () => {
+    const p = PER[d.p];
+    reset();
+    Object.assign(S, { p: +d.p, age: p.age, inf: p.inf, vol: p.vol });
+  };
+
+  if (d.t) { S.t = +d.t; scrollTo(0, 0); }
+  else if (d.p) { if (live() && +d.p != S.p) { confirmDo('Switch to another customer?', pick); return; } if (!live()) pick(); }
+  else if (d.c) { S.tier = +d.c; setTop(); }
+  else if (d.q) S.ans[d.q.slice(0, 3)] = d.q.slice(3);
+  else if (d.g) graceEnd(d.g == '1');
+  else if (d.r) revive(d.r == '1');
+  else if (d.u) takeUp(d.u);
+  else if (d.k) { worst(+d.k); return; }
+  else if (d.s) { [S.co, S.pe, S.up] = SC[d.s]; S.sc = d.s; S.di = 5; S.cl = .8; }
+  else if (id == 'run') { consent(); return; }
+  else if (id == 'agree') { shut(); verify(); return; }
+  else if (id == 'cls') { shut(); return; }
+  else if (id == 'sure') { shut(); const r = confirmDo.f(); if (r && r.then) return; }
+  else if (id == 'help') { help(); return; }
+  else if (id == 'wd') { shut(); log('Now', 'Bank-data consent withdrawn. Raw data deleted; future increases need fresh consent.'); say('Consent withdrawn.'); }
+  else if (id == 'cxl') { shut(); S.cancelled = true; S.grace = false; log('Month ' + Math.max(1, month()), S.led.length < 2 ? `Cancelled in the free-look period. ${inr(S.price)} returned, less stamp duty and cover used.` : `Cancelled. No further debits. ${inr(S.pocket)} stays with the customer.`); }
+  else if (id == 'man') { S.manual = true; S.tier = 15; setTop(); log('Day 0', 'Underwriter approved ₹15 lakh.'); }
+  else if (id == 'dec') { S.seen = true; log('Day 3', 'Underwriter’s decision sent, with reasons.'); }
+  else if (id == 'acc') { S.load = 1.4; setTop(); issue(); }
+  else if (id == 'buy') buy();
+  else if (id == 'mo') step1();
+  else if (id == 'yr') { while (S.led.length < 12 && !S.grace) step1(); }
+  else if (id == 'rn') renew();
+  else if (id == 'ln') lean();
+  else if (id == 'umc') { S.pe = Math.min(92, Math.max(60, Math.round(S.mc[1]))); S.sc = ''; }
+  else if (id == 'worst') { worst(); return; }
+  else if (id == 'over') { confirmDo('Start over?', () => { reset(); S.t = 0; scrollTo(0, 0); }); return; }
+  else if (id == 'next') { S.t++; scrollTo(0, 0); }
+  else if (id == 'back') { S.t--; scrollTo(0, 0); }
+  render();
+});
+
+const navEl = $('nav');
+const navWrap = navEl.parentElement;
+function syncNavFade() {
+  if (!navWrap || !navEl) return;
+  const max = navEl.scrollWidth - navEl.clientWidth;
+  navWrap.classList.toggle('more-start', navEl.scrollLeft > 4);
+  navWrap.classList.toggle('more-end', max > 4 && navEl.scrollLeft < max - 4);
+}
+navEl.addEventListener('scroll', syncNavFade, { passive: true });
+
+addEventListener('resize', () => { render(); syncNavFade(); });
+render();
+syncNavFade();
+</script>
+</body>
+</html>
